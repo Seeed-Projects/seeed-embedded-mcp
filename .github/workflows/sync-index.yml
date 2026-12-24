@@ -1,0 +1,48 @@
+name: Sync Index
+
+on:
+  schedule:
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'registry/sources.json'
+      - 'scripts/sync.mjs'
+      - 'schema/seeed-embedded.schema.json'
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm run validate
+
+      - name: Sync Wiki indexes and GitHub repositories
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm run sync
+
+      - run: npm test
+
+      - name: Commit updated index when changed
+        run: |
+          if git diff --quiet data/index.json; then
+            echo "data/index.json unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/index.json
+          git commit -m "chore: refresh federated hardware and demo index"
+          git push

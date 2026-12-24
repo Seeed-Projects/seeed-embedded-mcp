@@ -7,12 +7,14 @@ This repository stores the registry, manifest schema, sync pipeline, and MCP ser
 ## Directory Layout
 
 - `registry/sources.json` — Registered Wiki `llms*.txt` indexes, GitHub discovery rules, and the 13 indexed repositories.
-- `schema/seeed-demo.schema.json` — JSON Schema for optional per-repository `seeed-demo.json` manifests.
-- `scripts/sync.mjs` — Builds `data/index.json` from Wiki `llms*.txt` files and registered GitHub repositories (git tree, README, `AGENTS.md`/`CLAUDE.md`, `.agents/skills/**/SKILL.md`, and discovered example directories).
+- `schema/seeed-embedded.schema.json` — JSON Schema for optional per-repository `seeed-embedded.json` manifests.
+- `scripts/` — Index sync pipeline (`sync.mjs`) and manifest validator (`validate-manifest.mjs`).
 - `src/store.mjs` — Local search engine and allowlisted file fetcher.
 - `src/index.mjs` — Stdio MCP server built with `@modelcontextprotocol/sdk`.
-- `tests/mcp.test.mjs` — End-to-end stdio MCP client integration tests.
-- `docs/CONTRIBUTING-DEMO.md` — Contributor guide for demo repository owners.
+- `tests/` — End-to-end stdio MCP client tests (`mcp.test.mjs`) and manifest validator tests (`manifest.test.mjs`).
+- `.github/workflows/` — Automated CI (`ci.yml`) and daily index refresh (`sync-index.yml`).
+- `.agents/skills/seeed-embedded-mcp/SKILL.md` — Shared skill for generating, validating, and registering `seeed-embedded.json` manifests.
+- `docs/CONTRIBUTING-REPO.md` — Contributor guide for repository owners.
 
 ## MCP Tools
 
@@ -52,14 +54,12 @@ npm run check      # Print index and server status summary
 npm test           # Run end-to-end stdio MCP client integration tests
 ```
 
-## Connect to Local AI Clients
-
-Replace `/Users/mengdu/Documents/seeed-embedded-mcp` with your local clone path.
+## Connect to AI Clients
 
 ### Claude Code
 
 ```bash
-claude mcp add seeed-embedded -- node /Users/mengdu/Documents/seeed-embedded-mcp/src/index.mjs
+claude mcp add seeed-embedded -- npx -y seeed-embedded-mcp
 ```
 
 ### Cursor / VS Code / Generic MCP JSON
@@ -68,8 +68,27 @@ claude mcp add seeed-embedded -- node /Users/mengdu/Documents/seeed-embedded-mcp
 {
   "mcpServers": {
     "seeed-embedded": {
+      "command": "npx",
+      "args": ["-y", "seeed-embedded-mcp"]
+    }
+  }
+}
+```
+
+### Local Clone
+
+Replace `/path/to/seeed-embedded-mcp` with your local clone path:
+
+```bash
+claude mcp add seeed-embedded -- node /path/to/seeed-embedded-mcp/src/index.mjs
+```
+
+```json
+{
+  "mcpServers": {
+    "seeed-embedded": {
       "command": "node",
-      "args": ["/Users/mengdu/Documents/seeed-embedded-mcp/src/index.mjs"]
+      "args": ["/path/to/seeed-embedded-mcp/src/index.mjs"]
     }
   }
 }

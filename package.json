@@ -1,27 +1,56 @@
 {
   "name": "seeed-embedded-mcp",
   "version": "0.1.0",
-  "private": true,
   "type": "module",
   "description": "Federated MCP server and index pipeline for Seeed Studio embedded product-line Wiki docs and GitHub demo repositories.",
+  "license": "MIT",
+  "homepage": "https://github.com/Seeed-Projects/seeed-embedded-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/Seeed-Projects/seeed-embedded-mcp/issues"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "seeed",
+    "seeed-studio",
+    "xiao",
+    "grove",
+    "reterminal",
+    "embedded",
+    "hardware"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "engines": {
     "node": ">=20.0.0"
   },
   "bin": {
     "seeed-embedded-mcp": "./src/index.mjs"
   },
+  "files": [
+    "src/",
+    "registry/sources.json",
+    "data/index.json",
+    "schema/seeed-embedded.schema.json",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
     "validate": "node ./scripts/sync.mjs --validate-only",
+    "validate-manifest": "node ./scripts/validate-manifest.mjs",
     "sync": "node ./scripts/sync.mjs",
     "check": "node ./src/index.mjs --check",
     "test": "node --test tests/*.test.mjs",
-    "start": "node ./src/index.mjs"
+    "start": "node ./src/index.mjs",
+    "prepublishOnly": "npm run validate && npm test"
   },
   "repository": {
     "type": "git",
     "url": "https://github.com/Seeed-Projects/seeed-embedded-mcp.git"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.32.3"
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^4.6.7"
   }
 }

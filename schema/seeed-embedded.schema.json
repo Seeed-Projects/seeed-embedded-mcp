@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/Seeed-Projects/seeed-embedded-mcp/schema/seeed-demo.schema.json",
-  "title": "Seeed Embedded Demo Manifest",
-  "description": "Lightweight metadata placed at the root of an embedded demo repository (seeed-demo.json) for federated indexing.",
+  "$id": "https://github.com/Seeed-Projects/seeed-embedded-mcp/schema/seeed-embedded.schema.json",
+  "title": "Seeed Embedded Repository Manifest",
+  "description": "Lightweight metadata placed at the root of an embedded product or project repository (seeed-embedded.json) for federated MCP indexing.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -17,6 +17,12 @@
     "schemaVersion": {
       "type": "string",
       "const": "1.0"
+    },
+    "scope": {
+      "type": "string",
+      "enum": ["single-project", "collection"],
+      "default": "single-project",
+      "description": "Use single-project for a repository representing one product/project, or collection for a multi-example repository."
     },
     "id": {
       "type": "string",

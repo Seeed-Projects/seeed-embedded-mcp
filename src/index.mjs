@@ -67,7 +67,7 @@ async function main() {
           .enum(['xiao', 'grove', 'displays', 'mcu-sensors'])
           .optional()
           .describe('Optional product-line filter matching llms-*.txt sub-indexes.'),
-        limit: z.number().int().min(1).max(30).optional().describe('Maximum results to return (default 10).'),
+        limit: z.number().int().min(1).max(20).optional().describe('Maximum results to return (default 5).'),
       },
     },
     async (args) => {
@@ -116,7 +116,7 @@ async function main() {
           .optional()
           .describe('Optional firmware framework filter.'),
         repo: z.string().optional().describe('Optional owner/repo substring filter.'),
-        limit: z.number().int().min(1).max(40).optional().describe('Maximum results to return (default 12).'),
+        limit: z.number().int().min(1).max(20).optional().describe('Maximum results to return (default 5).'),
       },
     },
     async (args) => {

@@ -7,14 +7,45 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
 const SOURCES_PATH = path.join(ROOT_DIR, 'registry', 'sources.json');
-const SCHEMA_PATH = path.join(ROOT_DIR, 'schema', 'seeed-demo.schema.json');
+const SCHEMA_PATH = path.join(ROOT_DIR, 'schema', 'seeed-embedded.schema.json');
 const OUTPUT_PATH = path.join(ROOT_DIR, 'data', 'index.json');
 
 const MAX_README_CHARS = 2500;
 const MAX_AGENTS_CHARS = 3000;
-const MAX_DEMOS_PER_REPO = 100;
-const MAX_KEY_FILES_PER_DEMO = 12;
+const MAX_DEMOS_PER_REPO = 60;
+const MAX_KEY_FILES_PER_DEMO = 5;
 const REPO_CONCURRENCY = 4;
+
+const PRODUCT_PATH_PATTERNS = [
+  [/\be1001\b|e1001[_-]/, 'reterminal-e1001'],
+  [/\be1002\b|e1002[_-]/, 'reterminal-e1002'],
+  [/\be1003\b|e1003[_-]/, 'reterminal-e1003'],
+  [/\be1004\b|e1004[_-]/, 'reterminal-e1004'],
+  [/\bd1001\b|d1001[_-]/, 'reterminal-d1001'],
+  [/sticky/, 'reterminal-sticky'],
+  [/indicator/, 'sensecap-indicator'],
+  [/watcher/, 'sensecap-watcher'],
+  [/esp32[_-]?c3/, 'xiao-esp32c3'],
+  [/esp32[_-]?c5/, 'xiao-esp32c5'],
+  [/esp32[_-]?c6/, 'xiao-esp32c6'],
+  [/esp32[_-]?s3/, 'xiao-esp32s3'],
+  [/rp2040/, 'xiao-rp2040'],
+  [/rp2350/, 'xiao-rp2350'],
+  [/nrf52840/, 'xiao-nrf52840'],
+  [/nrf54l15/, 'xiao-nrf54l15'],
+  [/nrf54lm20a/, 'xiao-nrf54lm20a'],
+  [/ra4m1/, 'xiao-ra4m1'],
+  [/mg24/, 'xiao-mg24'],
+  [/samd21/, 'xiao-samd21'],
+  [/ch32x035/, 'xiao-ch32x035'],
+  [/stm32c5/, 'xiao-stm32c5'],
+  [/mr24hpc1/, 'mr24hpc1'],
+  [/mr60bha2/, 'mr60bha2'],
+  [/mr60fda2/, 'mr60fda2'],
+  [/iot[_-]?button/, 'iot-button'],
+  [/wio[_-]?terminal/, 'wio-terminal'],
+  [/debug[_-]?mate/, 'xiao-debug-mate'],
+];
 
 const PRODUCT_LINE_MAP = {
   'llms-xiao.txt': 'xiao',
@@ -36,6 +67,16 @@ const SKIP_DIR_SEGMENTS = new Set([
   'fonts',
   'static',
   'micropython',
+  'components',
+  'tools',
+  'old_code',
+  'docs-site',
+  'api',
+  'src',
+  'include',
+  'test',
+  'tests',
+  'common',
 ]);
 
 function readJson(filePath) {
@@ -122,10 +163,10 @@ function validateSources(sources) {
 function validateSchema(schema) {
   const errors = [];
   if (!schema || typeof schema !== 'object') {
-    return ['schema/seeed-demo.schema.json must contain a JSON object'];
+    return ['schema/seeed-embedded.schema.json must contain a JSON object'];
   }
   if (schema.type !== 'object' || !Array.isArray(schema.required)) {
-    errors.push('schema/seeed-demo.schema.json must define an object schema with required fields');
+    errors.push('schema/seeed-embedded.schema.json must define an object schema with required fields');
   }
   return errors;
 }
@@ -188,16 +229,44 @@ async function fetchRawRepoFile(repo, branch, filePath, token) {
   return fetchText(url, headers);
 }
 
-async function loadWikiFile(wiki, fileName) {
+function getCachedWikiSubIndex(existingIndex, fileName) {
+  if (!existingIndex || !existingIndex.wiki) return null;
+  const productLine = PRODUCT_LINE_MAP[fileName] || fileName.replace(/^llms-|\.txt$/g, '');
+  const docs = (existingIndex.wiki.docs || []).filter((doc) => doc.indexFile === fileName);
+  const guardrails = existingIndex.wiki.guardrails?.[productLine];
+  if (docs.length === 0 && !Array.isArray(guardrails)) {
+    return null;
+  }
+  return {
+    productLine,
+    indexFile: fileName,
+    guardrails: Array.isArray(guardrails) ? guardrails : [],
+    docs,
+  };
+}
+
+async function loadWikiSubIndex(wiki, fileName, existingIndex) {
   const buildDir = wiki.localBuildDir ? path.resolve(ROOT_DIR, wiki.localBuildDir) : null;
   if (buildDir) {
     const localPath = path.join(buildDir, fileName);
     if (fs.existsSync(localPath)) {
-      return { content: fs.readFileSync(localPath, 'utf8'), source: 'local' };
+      const parsed = parseLlmsSubIndex(fs.readFileSync(localPath, 'utf8'), fileName);
+      return { source: 'local', parsed };
     }
   }
+
   const remoteUrl = new URL(`/${fileName}`, wiki.baseUrl).toString();
-  return { content: await fetchText(remoteUrl), source: 'remote' };
+  try {
+    const content = await fetchText(remoteUrl);
+    return { source: 'remote', parsed: parseLlmsSubIndex(content, fileName) };
+  } catch (err) {
+    const cached = getCachedWikiSubIndex(existingIndex, fileName);
+    if (cached) {
+      console.error(`[sync] Warning: ${err.message}; reusing cached Wiki entries for ${fileName}`);
+      return { source: 'cached-fallback', parsed: cached };
+    }
+    throw err;
+  }
 }
 
 function parseLlmsSubIndex(content, indexFile) {
@@ -247,29 +316,73 @@ function parseLlmsSubIndex(content, indexFile) {
   return { productLine, indexFile, guardrails, docs };
 }
 
-function extractGuardrailsFromMarkdown(text) {
+export function extractGuardrailsFromMarkdown(text) {
   const lines = String(text || '').split(/\r?\n/);
-  let inSection = false;
+  let inBulletSection = false;
+  let inPitfallsTable = false;
   const results = [];
+  const seen = new Set();
+
+  const pushUnique = (item) => {
+    const clean = trimText(item, 240);
+    if (clean.length < 12) return;
+    const key = clean.toLowerCase();
+    if (!seen.has(key) && results.length < 15) {
+      seen.add(key);
+      results.push(clean);
+    }
+  };
 
   for (const raw of lines) {
     const line = raw.trim();
-    if (/^#{1,4}\s+.*(?:guardrail|constraint|warning|hardware|electrical|important|note|caution|choose the right)/i.test(line)) {
-      inSection = /guardrail|constraint|warning|electrical|caution|keep|apply|pitfall|gotcha/i.test(line);
+
+    // Capture Core Invariants header produced by write-agents-md.
+    const invariantMatch = line.match(/^>\s*\*\*Core Invariants:\*\*\s*(.+)$/i);
+    if (invariantMatch) {
+      pushUnique(`Core Invariants: ${invariantMatch[1].trim()}`);
       continue;
     }
-    if (inSection && /^#{1,3}\s+/.test(line)) {
-      inSection = false;
+
+    if (/^#{1,4}\s+/.test(line)) {
+      inPitfallsTable = /known pitfalls|pitfalls|gotchas/i.test(line);
+      inBulletSection = /guardrail|constraint|warning|electrical|caution|keep|apply|pitfall|gotcha/i.test(line);
       continue;
     }
-    if (inSection && /^[-*]\s+/.test(line)) {
-      const clean = line.replace(/^[-*]\s+/, '').trim();
-      if (clean.length >= 16) results.push(clean);
+
+    if (inPitfallsTable && line.startsWith('|')) {
+      const cells = line
+        .split(/(?<!\\)\|/)
+        .slice(1, -1)
+        .map((c) => c.replace(/\\\|/g, '|').trim());
+      if (cells.length >= 3) {
+        const [symptom, rootCause, practice] = cells;
+        const isSeparator = cells.every((c) => /^:?-{2,}:?$/.test(c));
+        const isHeader = /^symptom$/i.test(symptom) && /root cause/i.test(rootCause);
+        if (!isSeparator && !isHeader && symptom && practice) {
+          pushUnique(rootCause ? `${symptom}: ${practice} (cause: ${rootCause})` : `${symptom}: ${practice}`);
+        }
+      }
+      continue;
     }
-    if (results.length >= 12) break;
+
+    if (inBulletSection && /^[-*]\s+/.test(line)) {
+      pushUnique(line.replace(/^[-*]\s+/, '').trim());
+    }
+    if (results.length >= 15) break;
   }
 
   return results;
+}
+
+export function narrowProductsByPath(dirPath, repoProducts = []) {
+  const lower = String(dirPath || '').toLowerCase();
+  const matched = [];
+  for (const [pattern, productId] of PRODUCT_PATH_PATTERNS) {
+    if (pattern.test(lower) && !matched.includes(productId)) {
+      matched.push(productId);
+    }
+  }
+  return matched.length > 0 ? matched : [...repoProducts];
 }
 
 function inferFrameworks(files, fallbackFrameworks) {
@@ -303,7 +416,7 @@ function hasSkipSegment(relPath) {
 function isProjectMarker(fileName) {
   const lower = fileName.toLowerCase();
   return (
-    lower === 'seeed-demo.json' ||
+    lower === 'seeed-embedded.json' ||
     lower === 'readme.md' ||
     lower === 'platformio.ini' ||
     lower === 'cmakelists.txt' ||
@@ -319,7 +432,7 @@ function isProjectMarker(fileName) {
 
 function markerPriority(fileName) {
   const lower = fileName.toLowerCase();
-  if (lower === 'seeed-demo.json') return 10;
+  if (lower === 'seeed-embedded.json') return 10;
   if (lower === 'platformio.ini' || lower === 'prj.conf' || lower === 'cmakelists.txt') return 8;
   if (lower.endsWith('.ino')) return 7;
   if (lower === 'readme.md') return 6;
@@ -378,7 +491,7 @@ function discoverDemosFromTree(repoEntry, branch, blobPaths) {
     const slug = slugify(`${repoEntry.repo.split('/')[1]}-${bucket.dir}`);
     const frameworks = inferFrameworks(sortedKeyFiles, repoEntry.frameworks);
     const hasReadme = bucket.files.some((f) => path.posix.basename(f).toLowerCase() === 'readme.md');
-    const hasManifest = bucket.files.some((f) => path.posix.basename(f).toLowerCase() === 'seeed-demo.json');
+    const hasManifest = bucket.files.some((f) => path.posix.basename(f).toLowerCase() === 'seeed-embedded.json');
 
     return {
       id: slug,
@@ -387,7 +500,7 @@ function discoverDemosFromTree(repoEntry, branch, blobPaths) {
       title: relName,
       entryDir: bucket.dir,
       root: bucket.root,
-      products: repoEntry.products || [],
+      products: narrowProductsByPath(bucket.dir, repoEntry.products || []),
       frameworks,
       hasReadme,
       hasManifest,
@@ -403,6 +516,42 @@ function extractSkillTitle(skillPath) {
   const parts = skillPath.split('/');
   const idx = parts.lastIndexOf('SKILL.md');
   return idx > 0 ? parts[idx - 1] : skillPath;
+}
+
+async function discoverReposByTopic(discovery, existingRepoSet, token) {
+  const topic = discovery?.topic;
+  const orgs = Array.isArray(discovery?.githubOrgs) ? discovery.githubOrgs : [];
+  if (!topic || orgs.length === 0) return [];
+
+  const discovered = [];
+  const seen = new Set(existingRepoSet);
+
+  for (const org of orgs) {
+    const q = encodeURIComponent(`org:${org} topic:${topic}`);
+    const url = `https://api.github.com/search/repositories?q=${q}&per_page=100`;
+    try {
+      const result = await fetchJson(url, token);
+      for (const item of result.items || []) {
+        if (!item?.full_name || item.archived) continue;
+        const key = item.full_name.toLowerCase();
+        if (seen.has(key)) continue;
+        seen.add(key);
+        discovered.push({
+          repo: item.full_name,
+          branch: item.default_branch || 'main',
+          role: 'discovered-repo',
+          products: [],
+          frameworks: [],
+          exampleRoots: ['examples', 'projects', 'docs'],
+          discoveredByTopic: topic,
+        });
+      }
+    } catch (err) {
+      console.error(`[sync] Warning: topic discovery failed for org:${org} topic:${topic}: ${err.message}`);
+    }
+  }
+
+  return discovered;
 }
 
 async function syncRepo(repoEntry, token) {
@@ -425,13 +574,31 @@ async function syncRepo(repoEntry, token) {
   };
 
   let manifest = null;
-  if (blobSet.has('seeed-demo.json')) {
+  if (blobSet.has('seeed-embedded.json')) {
     try {
-      manifest = JSON.parse(await fetchRawRepoFile(repoEntry.repo, branch, 'seeed-demo.json', token));
+      manifest = JSON.parse(await fetchRawRepoFile(repoEntry.repo, branch, 'seeed-embedded.json', token));
     } catch {
       manifest = null;
     }
   }
+
+  const effectiveProducts =
+    Array.isArray(repoEntry.products) && repoEntry.products.length > 0
+      ? repoEntry.products
+      : Array.isArray(manifest?.products)
+        ? manifest.products
+        : [];
+  const effectiveFrameworks =
+    Array.isArray(repoEntry.frameworks) && repoEntry.frameworks.length > 0
+      ? repoEntry.frameworks
+      : Array.isArray(manifest?.frameworks)
+        ? manifest.frameworks
+        : [];
+  const effectiveEntry = {
+    ...repoEntry,
+    products: effectiveProducts,
+    frameworks: effectiveFrameworks,
+  };
 
   let readmeExcerpt = '';
   const readmePath = findExactOrInsensitive('README.md');
@@ -479,7 +646,56 @@ async function syncRepo(repoEntry, token) {
     }
   }
 
-  const demos = discoverDemosFromTree(repoEntry, branch, blobPaths);
+  const manifestScope = manifest ? manifest.scope || 'single-project' : null;
+  let demos = [];
+
+  if (manifest && manifestScope === 'single-project') {
+    const entryDir = manifest.entryDir || '.';
+    demos = [
+      {
+        id: manifest.id || slugify(repoEntry.repo.split('/')[1]),
+        repo: repoEntry.repo,
+        branch,
+        title: manifest.title || repoEntry.repo.split('/')[1],
+        entryDir,
+        root: entryDir === '.' ? '.' : entryDir.split('/')[0],
+        products: effectiveProducts,
+        frameworks: effectiveFrameworks,
+        hasReadme: Boolean(readmePath),
+        hasManifest: true,
+        markerScore: 100,
+        keyFiles: Array.isArray(manifest.keyFiles) ? manifest.keyFiles.slice(0, MAX_KEY_FILES_PER_DEMO) : [],
+        githubUrl:
+          entryDir === '.'
+            ? `https://github.com/${repoEntry.repo}/tree/${encodeURIComponent(branch)}`
+            : `https://github.com/${repoEntry.repo}/tree/${encodeURIComponent(branch)}/${encodeRepoPath(entryDir)}`,
+        summary: manifest.summary || meta.description || `${repoEntry.repo} project`,
+      },
+    ];
+  } else {
+    demos = discoverDemosFromTree(effectiveEntry, branch, blobPaths);
+    if (manifest && manifest.entryDir) {
+      const manifestEntry = {
+        id: manifest.id || slugify(`${repoEntry.repo.split('/')[1]}-${manifest.entryDir}`),
+        repo: repoEntry.repo,
+        branch,
+        title: manifest.title || manifest.entryDir,
+        entryDir: manifest.entryDir,
+        root: manifest.entryDir.split('/')[0] || manifest.entryDir,
+        products: effectiveProducts,
+        frameworks: effectiveFrameworks,
+        hasReadme: Boolean(readmePath),
+        hasManifest: true,
+        markerScore: 100,
+        keyFiles: Array.isArray(manifest.keyFiles) ? manifest.keyFiles.slice(0, MAX_KEY_FILES_PER_DEMO) : [],
+        githubUrl: `https://github.com/${repoEntry.repo}/tree/${encodeURIComponent(branch)}/${encodeRepoPath(manifest.entryDir)}`,
+        summary: manifest.summary || `${repoEntry.repo} manifest project under ${manifest.entryDir}`,
+      };
+      const existingIdx = demos.findIndex((d) => d.entryDir === manifestEntry.entryDir);
+      if (existingIdx >= 0) demos[existingIdx] = manifestEntry;
+      else demos.unshift(manifestEntry);
+    }
+  }
 
   const record = {
     repo: repoEntry.repo,
@@ -490,8 +706,8 @@ async function syncRepo(repoEntry, token) {
     stars: meta.stargazers_count || 0,
     updatedAt: meta.pushed_at || meta.updated_at || null,
     url: meta.html_url || `https://github.com/${repoEntry.repo}`,
-    products: repoEntry.products || [],
-    frameworks: repoEntry.frameworks || [],
+    products: effectiveProducts,
+    frameworks: effectiveFrameworks,
     exampleRoots: repoEntry.exampleRoots || [],
     blobCount: blobPaths.length,
     treeTruncated: Boolean(treeRes.truncated),
@@ -526,8 +742,24 @@ async function runWithConcurrency(items, concurrency, worker) {
   return results;
 }
 
+function stableComparablePayload(payload) {
+  return JSON.stringify({
+    schemaVersion: payload.schemaVersion,
+    stats: payload.stats,
+    wiki: {
+      baseUrl: payload.wiki.baseUrl,
+      subIndexes: payload.wiki.subIndexes,
+      guardrails: payload.wiki.guardrails,
+      docs: payload.wiki.docs,
+    },
+    repos: payload.repos,
+    demos: payload.demos,
+  });
+}
+
 async function main() {
   const validateOnly = process.argv.includes('--validate-only');
+  const skipDiscovery = process.argv.includes('--no-discover');
   let sources;
   let schema;
 
@@ -566,24 +798,30 @@ async function main() {
     return;
   }
 
+  const existingIndex = fs.existsSync(OUTPUT_PATH) ? readJson(OUTPUT_PATH) : null;
   const wikiGuardrails = {};
   const wikiDocs = [];
   const wikiSourcesUsed = {};
 
   for (const fileName of sources.wiki.subIndexes) {
-    const loaded = await loadWikiFile(sources.wiki, fileName);
-    wikiSourcesUsed[fileName] = loaded.source;
-    const parsed = parseLlmsSubIndex(loaded.content, fileName);
+    const { source, parsed } = await loadWikiSubIndex(sources.wiki, fileName, existingIndex);
+    wikiSourcesUsed[fileName] = source;
     wikiGuardrails[parsed.productLine] = parsed.guardrails;
     wikiDocs.push(...parsed.docs);
   }
 
   const token = getGitHubToken();
+  const explicitRepoSet = new Set(sources.repos.map((entry) => entry.repo.toLowerCase()));
+  const discoveredRepos = skipDiscovery
+    ? []
+    : await discoverReposByTopic(sources.discovery, explicitRepoSet, token);
+  const targetRepos = [...sources.repos, ...discoveredRepos];
+
   const syncErrors = [];
   const syncedRepos = [];
   const allDemos = [];
 
-  await runWithConcurrency(sources.repos, REPO_CONCURRENCY, async (repoEntry) => {
+  await runWithConcurrency(targetRepos, REPO_CONCURRENCY, async (repoEntry) => {
     try {
       const { record, demos } = await syncRepo(repoEntry, token);
       syncedRepos.push(record);
@@ -597,7 +835,7 @@ async function main() {
   allDemos.sort((a, b) => a.repo.localeCompare(b.repo) || a.entryDir.localeCompare(b.entryDir));
 
   const wikiGuardrailCount = Object.values(wikiGuardrails).reduce((acc, list) => acc + list.length, 0);
-  const indexPayload = {
+  const nextPayload = {
     schemaVersion: '1.0',
     generatedAt: new Date().toISOString(),
     stats: {
@@ -605,6 +843,7 @@ async function main() {
       wikiGuardrails: wikiGuardrailCount,
       reposIndexed: syncedRepos.length,
       reposFailed: syncErrors.length,
+      discoveredRepos: discoveredRepos.length,
       demosDiscovered: allDemos.length,
       skillsDiscovered: syncedRepos.reduce((acc, r) => acc + r.skills.length, 0),
     },
@@ -619,18 +858,32 @@ async function main() {
     demos: allDemos,
   };
 
-  fs.mkdirSync(path.dirname(OUTPUT_PATH), { recursive: true });
-  const serialized = `${JSON.stringify(indexPayload, null, 2)}\n`;
-  fs.writeFileSync(OUTPUT_PATH, serialized, 'utf8');
+  let changed = true;
+  if (existingIndex && stableComparablePayload(existingIndex) === stableComparablePayload(nextPayload)) {
+    nextPayload.generatedAt = existingIndex.generatedAt;
+    changed = false;
+  }
+
+  let indexBytes = 0;
+  if (changed) {
+    fs.mkdirSync(path.dirname(OUTPUT_PATH), { recursive: true });
+    const serialized = `${JSON.stringify(nextPayload, null, 2)}\n`;
+    fs.writeFileSync(OUTPUT_PATH, serialized, 'utf8');
+    indexBytes = Buffer.byteLength(serialized, 'utf8');
+  } else {
+    indexBytes = fs.statSync(OUTPUT_PATH).size;
+  }
 
   console.log(
     JSON.stringify(
       {
         mode: 'sync',
         outputPath: 'data/index.json',
-        indexBytes: Buffer.byteLength(serialized, 'utf8'),
+        changed,
+        indexBytes,
         usedGitHubAuth: Boolean(token),
-        ...indexPayload.stats,
+        wikiSourcesUsed,
+        ...nextPayload.stats,
         errors: syncErrors,
       },
       null,
@@ -643,7 +896,10 @@ async function main() {
   }
 }
 
-main().catch((err) => {
-  console.error(`[sync] Unexpected failure: ${err.message}`);
-  process.exit(1);
-});
+const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isMain) {
+  main().catch((err) => {
+    console.error(`[sync] Unexpected failure: ${err.message}`);
+    process.exit(1);
+  });
+}

@@ -93,10 +93,10 @@ function truncateContent(text, maxChars) {
   };
 }
 
-export function loadStore() {
-  const sources = JSON.parse(fs.readFileSync(SOURCES_PATH, 'utf8'));
-  const index = fs.existsSync(INDEX_PATH)
-    ? JSON.parse(fs.readFileSync(INDEX_PATH, 'utf8'))
+export function loadStore({ sourcesPath = SOURCES_PATH, indexPath = INDEX_PATH } = {}) {
+  const sources = JSON.parse(fs.readFileSync(sourcesPath, 'utf8'));
+  const index = fs.existsSync(indexPath)
+    ? JSON.parse(fs.readFileSync(indexPath, 'utf8'))
     : null;
   const repoMap = new Map();
   const indexedRepoMap = new Map();
@@ -123,7 +123,7 @@ export function loadStore() {
 
   function searchDocs({ query, productLine, limit } = {}) {
     const idx = ensureIndex();
-    const maxResults = clampLimit(limit, 10, 30);
+    const maxResults = clampLimit(limit, 5, 20);
     const normalizedQuery = String(query || '').toLowerCase().trim();
     const tokens = tokenize(query);
     const lineFilter = productLine ? String(productLine).toLowerCase().trim() : '';
@@ -212,7 +212,7 @@ export function loadStore() {
 
   function searchDemos({ query, product, framework, repo, limit } = {}) {
     const idx = ensureIndex();
-    const maxResults = clampLimit(limit, 12, 40);
+    const maxResults = clampLimit(limit, 5, 20);
     const normalizedQuery = String(query || '').toLowerCase().trim();
     const tokens = tokenize(query);
     const productFilter = product ? String(product).toLowerCase().trim() : '';
@@ -377,9 +377,12 @@ export function loadStore() {
       throw new Error('Provide either `url` (allowlisted Wiki .md / llms*.txt) or both `repo` and `filePath`.');
     }
 
-    const regEntry = repoMap.get(String(repo).toLowerCase().trim());
-    if (!regEntry) {
-      throw new Error(`Repository is not registered in registry/sources.json: ${repo}`);
+    const repoKey = String(repo).toLowerCase().trim();
+    const regEntry = repoMap.get(repoKey);
+    const indexedRepo = indexedRepoMap.get(repoKey);
+    const allowedRepo = regEntry || indexedRepo;
+    if (!allowedRepo) {
+      throw new Error(`Repository is not allowlisted in registry or index: ${repo}`);
     }
 
     const cleanPath = String(filePath).replace(/\\/g, '/').trim();
@@ -392,24 +395,24 @@ export function loadStore() {
       throw new Error(`Invalid relative filePath: ${filePath}`);
     }
 
-    const indexedRepo = indexedRepoMap.get(regEntry.repo.toLowerCase());
-    const branch = indexedRepo?.branch || regEntry.branch || 'main';
-    const rawUrl = `https://raw.githubusercontent.com/${regEntry.repo}/${encodeURIComponent(branch)}/${encodeRepoPath(cleanPath)}`;
+    const canonicalRepo = allowedRepo.repo;
+    const branch = indexedRepo?.branch || regEntry?.branch || 'main';
+    const rawUrl = `https://raw.githubusercontent.com/${canonicalRepo}/${encodeURIComponent(branch)}/${encodeRepoPath(cleanPath)}`;
     const token = getGitHubToken();
     const headers = { 'User-Agent': 'seeed-embedded-mcp/0.1' };
     if (token) headers.Authorization = `Bearer ${token}`;
 
     const res = await fetch(rawUrl, { headers });
     if (!res.ok) {
-      throw new Error(`Failed to fetch ${regEntry.repo}/${cleanPath}: HTTP ${res.status}`);
+      throw new Error(`Failed to fetch ${canonicalRepo}/${cleanPath}: HTTP ${res.status}`);
     }
 
     return {
       source: 'github-raw',
-      repo: regEntry.repo,
+      repo: canonicalRepo,
       branch,
       filePath: cleanPath,
-      githubUrl: `https://github.com/${regEntry.repo}/blob/${encodeURIComponent(branch)}/${encodeRepoPath(cleanPath)}`,
+      githubUrl: `https://github.com/${canonicalRepo}/blob/${encodeURIComponent(branch)}/${encodeRepoPath(cleanPath)}`,
       ...truncateContent(await res.text(), limit),
     };
   }

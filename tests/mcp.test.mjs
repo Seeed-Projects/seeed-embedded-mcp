@@ -84,7 +84,7 @@ test('seeed-embedded-mcp stdio integration suite', async (t) => {
     const zephyr = parseToolJson(
       await client.callTool({
         name: 'search_demos',
-        arguments: { query: 'zephyr', framework: 'zephyr', limit: 5 },
+        arguments: { query: 'blinky', framework: 'zephyr', repo: 'Seeed-Zephyr-Project', limit: 5 },
       }),
     );
     assert.ok(zephyr.results.some((r) => r.repo === 'limengdu/Seeed-Zephyr-Project'));

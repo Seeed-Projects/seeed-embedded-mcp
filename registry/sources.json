@@ -17,7 +17,7 @@
       "Seeed-Studio",
       "Seeed-Solution"
     ],
-    "topic": "seeed-embedded-demo"
+    "topic": "seeed-embedded-mcp"
   },
   "repos": [
     {
@@ -26,7 +26,7 @@
       "role": "oshw-collection",
       "products": ["xiao"],
       "frameworks": ["arduino", "platformio", "micropython", "zephyr"],
-      "exampleRoots": ["projects", "pinout", "docs"]
+      "exampleRoots": ["projects"]
     },
     {
       "repo": "Seeed-Studio/OSHW-XIAO-Debug-Mate",
@@ -34,7 +34,7 @@
       "role": "oshw-firmware",
       "products": ["xiao-debug-mate", "xiao"],
       "frameworks": ["esp-idf", "arduino"],
-      "exampleRoots": ["0_Firmware", "1_Libraries", "4_Hardware"]
+      "exampleRoots": ["0_Firmware"]
     },
     {
       "repo": "Seeed-Studio/OSHW-SenseCAP-Watcher",
@@ -42,7 +42,7 @@
       "role": "oshw-firmware",
       "products": ["sensecap-watcher"],
       "frameworks": ["esp-idf"],
-      "exampleRoots": ["Applications", "Firmware", "Documentation"]
+      "exampleRoots": ["Applications"]
     },
     {
       "repo": "Seeed-Projects/OSHW-reTerminal-Sticky",
@@ -50,7 +50,7 @@
       "role": "oshw-firmware",
       "products": ["reterminal-sticky"],
       "frameworks": ["esp-idf"],
-      "exampleRoots": ["examples", "docs", "firmware", "hardware"]
+      "exampleRoots": ["examples"]
     },
     {
       "repo": "Seeed-Projects/OSHW-reTerminal-Series-E-D",
@@ -65,7 +65,7 @@
         "xiao-epaper"
       ],
       "frameworks": ["arduino", "esphome", "esp-idf", "platformio"],
-      "exampleRoots": ["examples", "prebuilt"]
+      "exampleRoots": ["examples"]
     },
     {
       "repo": "Seeed-Projects/OSHW-XIAO-Series",
@@ -73,7 +73,7 @@
       "role": "oshw-collection",
       "products": ["xiao"],
       "frameworks": ["arduino", "platformio", "micropython", "zephyr"],
-      "exampleRoots": ["projects", "pinout", "docs"]
+      "exampleRoots": ["projects"]
     },
     {
       "repo": "Seeed-Projects/Seeed-Homeassistant-Discovery",
@@ -81,7 +81,7 @@
       "role": "integration",
       "products": ["xiao", "xiao-esp32c5", "xiao-esp32c6", "xiao-esp32s3", "iot-button"],
       "frameworks": ["arduino", "esphome", "other"],
-      "exampleRoots": ["arduino", "xiao-c5-suite", "docs"]
+      "exampleRoots": ["arduino", "xiao-c5-suite"]
     },
     {
       "repo": "limengdu/Seeed-Zephyr-Project",
@@ -89,7 +89,7 @@
       "role": "zephyr",
       "products": ["xiao", "reterminal-e1001", "reterminal-e1002", "reterminal-e1003"],
       "frameworks": ["zephyr"],
-      "exampleRoots": ["examples", "docs", "packages", "metadata"]
+      "exampleRoots": ["examples"]
     },
     {
       "repo": "Seeed-Studio/Seeed_GFX2",
@@ -105,7 +105,7 @@
         "lcd-displays"
       ],
       "frameworks": ["arduino", "platformio"],
-      "exampleRoots": ["examples", "docs"]
+      "exampleRoots": ["examples"]
     },
     {
       "repo": "Seeed-Studio/xiao-esphome-projects",
@@ -120,7 +120,7 @@
         "epaper"
       ],
       "frameworks": ["esphome"],
-      "exampleRoots": ["projects", "docs"]
+      "exampleRoots": ["projects"]
     },
     {
       "repo": "Seeed-Studio/micropython-seeed-boards",
@@ -137,7 +137,7 @@
         "xiao-nrf52840"
       ],
       "frameworks": ["micropython"],
-      "exampleRoots": ["example", "boards", "lib"]
+      "exampleRoots": ["example"]
     },
     {
       "repo": "Seeed-Studio/platform-seeedboards",
@@ -153,7 +153,7 @@
         "reterminal-e1004"
       ],
       "frameworks": ["platformio", "arduino", "zephyr"],
-      "exampleRoots": ["examples", "boards", "families"]
+      "exampleRoots": ["examples"]
     },
     {
       "repo": "Seeed-Studio/xiao-assistant",
@@ -161,7 +161,7 @@
       "role": "assistant",
       "products": ["xiao"],
       "frameworks": ["arduino", "platformio", "esp-idf", "micropython", "zephyr"],
-      "exampleRoots": ["docs", "packages"]
+      "exampleRoots": []
     }
   ]
 }
