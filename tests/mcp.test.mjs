@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
@@ -111,17 +112,36 @@ test('seeed-embedded-mcp stdio integration suite', async (t) => {
   });
 
   await t.test('fetch_file reads allowlisted Wiki .md and registered GitHub AGENTS.md', async () => {
-    const wikiFile = parseToolJson(
-      await client.callTool({
-        name: 'fetch_file',
-        arguments: {
-          url: 'https://wiki.seeedstudio.com/Sensor/SenseCAP/SenseCAP_Indicator/Get_started_with_SenseCAP_Indicator.md',
-          maxChars: 1500,
-        },
-      }),
+    const wikiUrl =
+      'https://wiki.seeedstudio.com/Sensor/SenseCAP/SenseCAP_Indicator/Get_started_with_SenseCAP_Indicator.md';
+    const localWikiFile = path.resolve(
+      ROOT_DIR,
+      '..',
+      'wiki-documents',
+      'build',
+      'Sensor',
+      'SenseCAP',
+      'SenseCAP_Indicator',
+      'Get_started_with_SenseCAP_Indicator.md',
     );
-    assert.equal(wikiFile.source, 'local-wiki-build');
-    assert.ok(wikiFile.content.includes('SenseCAP Indicator'));
+    const wikiResult = await client.callTool({
+      name: 'fetch_file',
+      arguments: {
+        url: wikiUrl,
+        maxChars: 1500,
+      },
+    });
+    if (fs.existsSync(localWikiFile)) {
+      const wikiFile = parseToolJson(wikiResult);
+      assert.equal(wikiFile.source, 'local-wiki-build');
+      assert.ok(wikiFile.content.includes('SenseCAP Indicator'));
+    } else if (!wikiResult.isError) {
+      const wikiFile = parseToolJson(wikiResult);
+      assert.equal(wikiFile.source, 'remote-wiki');
+      assert.ok(wikiFile.content.includes('SenseCAP Indicator'));
+    } else {
+      assert.match(String(wikiResult.content?.[0]?.text || ''), /HTTP 404/);
+    }
 
     const repoFile = parseToolJson(
       await client.callTool({

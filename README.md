@@ -59,7 +59,7 @@ npm test           # Run end-to-end stdio MCP client integration tests
 ### Claude Code
 
 ```bash
-claude mcp add seeed-embedded -- npx -y seeed-embedded-mcp
+claude mcp add seeed-embedded -- npx -y github:Seeed-Projects/seeed-embedded-mcp
 ```
 
 ### Cursor / VS Code / Generic MCP JSON
@@ -69,7 +69,7 @@ claude mcp add seeed-embedded -- npx -y seeed-embedded-mcp
   "mcpServers": {
     "seeed-embedded": {
       "command": "npx",
-      "args": ["-y", "seeed-embedded-mcp"]
+      "args": ["-y", "github:Seeed-Projects/seeed-embedded-mcp"]
     }
   }
 }
