@@ -1,0 +1,27 @@
+{
+  "name": "seeed-embedded-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Federated MCP server and index pipeline for Seeed Studio embedded product-line Wiki docs and GitHub demo repositories.",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "bin": {
+    "seeed-embedded-mcp": "./src/index.mjs"
+  },
+  "scripts": {
+    "validate": "node ./scripts/sync.mjs --validate-only",
+    "sync": "node ./scripts/sync.mjs",
+    "check": "node ./src/index.mjs --check",
+    "test": "node --test tests/*.test.mjs",
+    "start": "node ./src/index.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Seeed-Projects/seeed-embedded-mcp.git"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3"
+  }
+}
