@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-24T09:08:55.321Z",
+  "generatedAt": "2026-12-25T08:31:31.237Z",
   "stats": {
     "wikiDocs": 809,
     "wikiGuardrails": 12,
@@ -19,10 +19,10 @@
       "llms-mcu-sensors.txt"
     ],
     "sourcesUsed": {
-      "llms-xiao.txt": "local",
-      "llms-grove.txt": "local",
-      "llms-displays.txt": "local",
-      "llms-mcu-sensors.txt": "local"
+      "llms-xiao.txt": "cached-fallback",
+      "llms-grove.txt": "cached-fallback",
+      "llms-displays.txt": "cached-fallback",
+      "llms-mcu-sensors.txt": "cached-fallback"
     },
     "guardrails": {
       "xiao": [
@@ -8451,7 +8451,7 @@
       "role": "oshw-collection",
       "description": "The Seeed Studio XIAO Series is a collection of thumb-sized, powerful microcontroller units (MCUs) tailor-made for space-conscious projects requiring high performance and wireless connectivity.",
       "topics": [],
-      "stars": 105,
+      "stars": 106,
       "updatedAt": "2026-12-24T08:24:55Z",
       "url": "https://github.com/Seeed-Studio/OSHW-XIAO-Series",
       "products": [
@@ -8489,7 +8489,7 @@
       "description": "Seeed Boards: development platform for PlatformIO",
       "topics": [],
       "stars": 45,
-      "updatedAt": "2026-12-24T02:54:32Z",
+      "updatedAt": "2026-12-25T07:38:58Z",
       "url": "https://github.com/Seeed-Studio/platform-seeedboards",
       "products": [
         "xiao",
@@ -8508,7 +8508,7 @@
       "exampleRoots": [
         "examples"
       ],
-      "blobCount": 1006,
+      "blobCount": 1088,
       "treeTruncated": false,
       "readmePath": "README.md",
       "readmeExcerpt": "# Seeed Xiao Series: development platform for [PlatformIO](http://platformio.org)\n\nThe [Seeed Studio XIAO Series](https://wiki.seeedstudio.com/SeeedStudio_XIAO_Series_Introduction/) is a collection of thumb-sized, powerful microcontroller units (MCUs) tailor-made for space-conscious projects requiring high performance and wireless connectivity.\n\n* [Home](http://platformio.org/platforms/seeedxiao) (home page in PlatformIO Platform Registry)\n* [Documentation](http://docs.platformio.org/page/platforms/seeedxiao.html) (advanced usage, packages, boards, frameworks, etc.)\n\n## Usage\n\n1. [Install PlatformIO](http://platformio.org)\n2. Create PlatformIO project and configure a platform option in [platformio.ini](http://docs.platformio.org/page/projectconf.html) file:\n\n```ini\n[env:development]\nplatform = https://github.com/Seeed-Studio/platform-seeedboards.git\nboard = ...\nframework = arduino\n...\n```\n\n## Versioning\n\nPick the ref that matches how you use the platform. The spec is the lock:\nPlatformIO re-resolves it only on `pio pkg update`, never during a build.\n\n* **Pinned tag (production):** append `#X.Y.Z` for a reproducible build.\n  Tags carry no `v` prefix and map 1:1 to GitHub Releases.\n* **Bare URL (stable, moving):** tracks `main`, the stable branch -- fixes\n  from the last shipped release as they land, but no unreleased features.\n* **`#dev` (preview):** tracks the integration branch; unreleased boards\n  and fixes show up here first.\n\n```ini\nplatform = https://github.com/Seeed-Studio/platform-seeedboards.git#1.1.0  ; pinned\nplatform = https://github.com/Seeed-Studio/platform-seeedboards.git        ; stable, moving\nplatform = https://github.com/Seeed-Studio/platform-seeedboards.git#dev    ; preview\n```\n\nA pinned tag stays put until you change the spec yourself; the moving refs\nadvance only when you run `pio pkg update`.\n\n### Branch and release model\n\nDevelopment happens on `dev` (all PRs target it), and `platform.json`'s\ntop-level `version` there always names the release being built toward. A\nrelease is simply a `dev` -> `main` PR: CI checks on the PR that `version`\nnames a release that has no tag yet, and merging it cuts the `X.Y.Z` tag on\nthe merge commit and publishes the GitHub Release automatically. Right after\na release ships, the next change on `dev` must bump `version` past the new\ntag (CI on dev pushes enforces this too).\n\n## Configuration\n\nPlease navigate to [documentation](http://docs.platformio.org/page/platforms/seeedxiao.html).\n\n## Attribution (ESP\n... [truncated]",
@@ -8551,7 +8551,7 @@
         "xiao"
       ],
       "stars": 27,
-      "updatedAt": "2026-12-24T00:38:08Z",
+      "updatedAt": "2026-12-25T00:38:25Z",
       "url": "https://github.com/Seeed-Studio/Seeed_GFX2",
       "products": [
         "reterminal-e1001",
@@ -12759,6 +12759,527 @@
       "summary": "Seeed-Studio/platform-seeedboards example under examples/arduino-blink (platformio)"
     },
     {
+      "id": "platform-seeedboards-examples-arduino-usb-keyboard",
+      "repo": "Seeed-Studio/platform-seeedboards",
+      "branch": "main",
+      "title": "examples / arduino-usb-keyboard",
+      "entryDir": "examples/arduino-usb-keyboard",
+      "root": "examples",
+      "products": [
+        "xiao",
+        "wio-terminal",
+        "seeeduino",
+        "reterminal-e1001",
+        "reterminal-e1002",
+        "reterminal-e1003",
+        "reterminal-e1004"
+      ],
+      "frameworks": [
+        "platformio"
+      ],
+      "hasReadme": true,
+      "hasManifest": false,
+      "markerScore": 14,
+      "keyFiles": [
+        "examples/arduino-usb-keyboard/platformio.ini",
+        "examples/arduino-usb-keyboard/README.md",
+        "examples/arduino-usb-keyboard/.gitignore"
+      ],
+      "githubUrl": "https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/arduino-usb-keyboard",
+      "summary": "Seeed-Studio/platform-seeedboards example under examples/arduino-usb-keyboard (platformio)"
+    },
+    {
+      "id": "platform-seeedboards-examples-arduino-wifiscan",
+      "repo": "Seeed-Studio/platform-seeedboards",
+      "branch": "main",
+      "title": "examples / arduino-wifiscan",
+      "entryDir": "examples/arduino-wifiscan",
+      "root": "examples",
+      "products": [
+        "xiao",
+        "wio-terminal",
+        "seeeduino",
+        "reterminal-e1001",
+        "reterminal-e1002",
+        "reterminal-e1003",
+        "reterminal-e1004"
+      ],
+      "frameworks": [
+        "platformio"
+      ],
+      "hasReadme": true,
+      "hasManifest": false,
+      "markerScore": 14,
+      "keyFiles": [
+        "examples/arduino-wifiscan/platformio.ini",
+        "examples/arduino-wifiscan/README.md",
+        "examples/arduino-wifiscan/.gitignore"
+      ],
+      "githubUrl": "https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/arduino-wifiscan",
+      "summary": "Seeed-Studio/platform-seeedboards example under examples/arduino-wifiscan (platformio)"
+    },
+    {
+      "id": "platform-seeedboards-examples-seeed-xiao-ch32x035-adc-scan",
+      "repo": "Seeed-Studio/platform-seeedboards",
+      "branch": "main",
+      "title": "seeed-xiao-ch32x035 / adc-scan",
+      "entryDir": "examples/seeed-xiao-ch32x035/adc-scan",
+      "root": "examples",
+      "products": [
+        "xiao-ch32x035"
+      ],
+      "frameworks": [
+        "platformio"
+      ],
+      "hasReadme": true,
+      "hasManifest": false,
+      "markerScore": 14,
+      "keyFiles": [
+        "examples/seeed-xiao-ch32x035/adc-scan/platformio.ini",
+        "examples/seeed-xiao-ch32x035/adc-scan/README.md"
+      ],
+      "githubUrl": "https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/seeed-xiao-ch32x035/adc-scan",
+      "summary": "Seeed-Studio/platform-seeedboards example under examples/seeed-xiao-ch32x035/adc-scan (platformio)"
+    },
+    {
+      "id": "platform-seeedboards-examples-seeed-xiao-ch32x035-bat-voltage",
+      "repo": "Seeed-Studio/platform-seeedboards",
+      "branch": "main",
+      "title": "seeed-xiao-ch32x035 / bat-voltage",
+      "entryDir": "examples/seeed-xiao-ch32x035/bat-voltage",
+      "root": "examples",
+      "products": [
+        "xiao-ch32x035"
+      ],
+      "frameworks": [
+        "platformio"
+      ],
+      "hasReadme": true,
+      "hasManifest": false,
+      "markerScore": 14,
+      "keyFiles": [
+        "examples/seeed-xiao-ch32x035/bat-voltage/platformio.ini",
+        "examples/seeed-xiao-ch32x035/bat-voltage/README.md"
+      ],
+      "githubUrl": "https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/seeed-xiao-ch32x035/bat-voltage",
+      "summary": "Seeed-Studio/platform-seeedboards example under examples/seeed-xiao-ch32x035/bat-voltage (platformio)"
+    },
+    {
+      "id": "platform-seeedboards-examples-seeed-xiao-ch32x035-blink",
+      "repo": "Seeed-Studio/platform-seeedboards",
+      "branch": "main",
+      "title": "seeed-xiao-ch32x035 / blink",
+      "entryDir": "examples/seeed-xiao-ch32x035/blink",
+      "root": "examples",
+      "products": [
+        "xiao-ch32x035"
+      ],
+      "frameworks": [
+        "platformio"
+      ],
+      "hasReadme": true,
+      "hasManifest": false,
+      "markerScore": 14,
+      "keyFiles": [
+        "examples/seeed-xiao-ch32x035/blink/platformio.ini",
+        "examples/seeed-xiao-ch32x035/blink/README.md"
+      ],
+      "githubUrl": "https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/seeed-xiao-ch32x035/blink",
+      "summary": "Seeed-Studio/platform-seeedboards example under examples/seeed-xiao-ch32x035/blink (platformio)"
+    },
+    {
+      "id": "platform-seeedboards-examples-seeed-xiao-ch32x035-pd-sink",
+      "repo": "Seeed-Studio/platform-seeedboards",
+      "branch": "main",
+      "title": "seeed-xiao-ch32x035 / pd-sink",
+      "entryDir": "examples/seeed-xiao-ch32x035/pd-sink",
+      "root": "examples",
+      "products": [
+        "xiao-ch32x035"
+      ],
+      "frameworks": [
+        "platformio"
+      ],
+      "hasReadme": true,
+      "hasManifest": false,
+      "markerScore": 14,
+      "keyFiles": [
+        "examples/seeed-xiao-ch32x035/pd-sink/platformio.ini",
+        "examples/seeed-xiao-ch32x035/pd-sink/README.md"
+      ],
+      "githubUrl": "https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/seeed-xiao-ch32x035/pd-sink",
+      "summary": "Seeed-Studio/platform-seeedboards example under examples/seeed-xiao-ch32x035/pd-sink (platformio)"
+    },
+    {
+      "id": "platform-seeedboards-examples-seeed-xiao-nrf54l15-zephyr-adc-zephyr",
+      "repo": "Seeed-Studio/platform-seeedboards",
+      "branch": "main",
+      "title": "zephyr-adc / zephyr",
+      "entryDir": "examples/seeed-xiao-nrf54l15/zephyr-adc/zephyr",
+      "root": "examples",
+      "products": [
+        "xiao-nrf54l15"
+      ],
+      "frameworks": [
+        "esp-idf",
+        "zephyr"
+      ],
+      "hasReadme": false,
+      "hasManifest": false,
+      "markerScore": 16,
+      "keyFiles": [
+        "examples/seeed-xiao-nrf54l15/zephyr-adc/zephyr/CMakeLists.txt",
+        "examples/seeed-xiao-nrf54l15/zephyr-adc/zephyr/prj.conf",
+        "examples/seeed-xiao-nrf54l15/zephyr-adc/zephyr/xiao_nrf54l15_nrf54l15_cpuapp.overlay"
+      ],
+      "githubUrl": "https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/seeed-xiao-nrf54l15/zephyr-adc/zephyr",
+      "summary": "Seeed-Studio/platform-seeedboards example under examples/seeed-xiao-nrf54l15/zephyr-adc/zephyr (esp-idf, zephyr)"
+    },
+    {
+      "id": "platform-seeedboards-examples-seeed-xiao-nrf54l15-zephyr-battery-zephyr",
+      "repo": "Seeed-Studio/platform-seeedboards",
+      "branch": "main",
+      "title": "zephyr-battery / zephyr",
+      "entryDir": "examples/seeed-xiao-nrf54l15/zephyr-battery/zephyr",
+      "root": "examples",
+      "products": [
+        "xiao-nrf54l15"
+      ],
+      "frameworks": [
+        "esp-idf",
+        "zephyr"
+      ],
+      "hasReadme": false,
+      "hasManifest": false,
+      "markerScore": 16,
+      "keyFiles": [
+        "examples/seeed-xiao-nrf54l15/zephyr-battery/zephyr/CMakeLists.txt",
+        "examples/seeed-xiao-nrf54l15/zephyr-battery/zephyr/prj.conf"
+      ],
+      "githubUrl": "https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/seeed-xiao-nrf54l15/zephyr-battery/zephyr",
+      "summary": "Seeed-Studio/platform-seeedboards example under examples/seeed-xiao-nrf54l15/zephyr-battery/zephyr (esp-idf, zephyr)"
+    },
+    {
+      "id": "platform-seeedboards-examples-seeed-xiao-nrf54l15-zephyr-ble-onoff-zephyr",
+      "repo": "Seeed-Studio/platform-seeedboards",
+      "branch": "main",
+      "title": "zephyr-ble-onoff / zephyr",
+      "entryDir": "examples/seeed-xiao-nrf54l15/zephyr-ble-onoff/zephyr",
+      "root": "examples",
+      "products": [
+        "xiao-nrf54l15"
+      ],
+      "frameworks": [
+        "esp-idf",
+        "zephyr"
+      ],
+      "hasReadme": false,
+      "hasManifest": false,
+      "markerScore": 16,
+      "keyFiles": [
+        "examples/seeed-xiao-nrf54l15/zephyr-ble-onoff/zephyr/CMakeLists.txt",
+        "examples/seeed-xiao-nrf54l15/zephyr-ble-onoff/zephyr/prj.conf"
+      ],
+      "githubUrl": "https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/seeed-xiao-nrf54l15/zephyr-ble-onoff/zephyr",
+      "summary": "Seeed-Studio/platform-seeedboards example under examples/seeed-xiao-nrf54l15/zephyr-ble-onoff/zephyr (esp-idf, zephyr)"
+    },
+    {
+      "id": "platform-seeedboards-examples-seeed-xiao-nrf54l15-zephyr-ble-zephyr",
+      "repo": "Seeed-Studio/platform-seeedboards",
+      "branch": "main",
+      "title": "zephyr-ble / zephyr",
+      "entryDir": "examples/seeed-xiao-nrf54l15/zephyr-ble/zephyr",
+      "root": "examples",
+      "products": [
+        "xiao-nrf54l15"
+      ],
+      "frameworks": [
+        "esp-idf",
+        "zephyr"
+      ],
+      "hasReadme": false,
+      "hasManifest": false,
+      "markerScore": 16,
+      "keyFiles": [
+        "examples/seeed-xiao-nrf54l15/zephyr-ble/zephyr/CMakeLists.txt",
+        "examples/seeed-xiao-nrf54l15/zephyr-ble/zephyr/prj.conf"
+      ],
+      "githubUrl": "https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/seeed-xiao-nrf54l15/zephyr-ble/zephyr",
+      "summary": "Seeed-Studio/platform-seeedboards example under examples/seeed-xiao-nrf54l15/zephyr-ble/zephyr (esp-idf, zephyr)"
+    },
+    {
+      "id": "platform-seeedboards-examples-seeed-xiao-nrf54l15-zephyr-blink-zephyr",
+      "repo": "Seeed-Studio/platform-seeedboards",
+      "branch": "main",
+      "title": "zephyr-blink / zephyr",
+      "entryDir": "examples/seeed-xiao-nrf54l15/zephyr-blink/zephyr",
+      "root": "examples",
+      "products": [
+        "xiao-nrf54l15"
+      ],
+      "frameworks": [
+        "esp-idf",
+        "zephyr"
+      ],
+      "hasReadme": false,
+      "hasManifest": false,
+      "markerScore": 16,
+      "keyFiles": [
+        "examples/seeed-xiao-nrf54l15/zephyr-blink/zephyr/CMakeLists.txt",
+        "examples/seeed-xiao-nrf54l15/zephyr-blink/zephyr/prj.conf"
+      ],
+      "githubUrl": "https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/seeed-xiao-nrf54l15/zephyr-blink/zephyr",
+      "summary": "Seeed-Studio/platform-seeedboards example under examples/seeed-xiao-nrf54l15/zephyr-blink/zephyr (esp-idf, zephyr)"
+    },
+    {
+      "id": "platform-seeedboards-examples-seeed-xiao-nrf54l15-zephyr-button-zephyr",
+      "repo": "Seeed-Studio/platform-seeedboards",
+      "branch": "main",
+      "title": "zephyr-button / zephyr",
+      "entryDir": "examples/seeed-xiao-nrf54l15/zephyr-button/zephyr",
+      "root": "examples",
+      "products": [
+        "xiao-nrf54l15"
+      ],
+      "frameworks": [
+        "esp-idf",
+        "zephyr"
+      ],
+      "hasReadme": false,
+      "hasManifest": false,
+      "markerScore": 16,
+      "keyFiles": [
+        "examples/seeed-xiao-nrf54l15/zephyr-button/zephyr/CMakeLists.txt",
+        "examples/seeed-xiao-nrf54l15/zephyr-button/zephyr/prj.conf"
+      ],
+      "githubUrl": "https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/seeed-xiao-nrf54l15/zephyr-button/zephyr",
+      "summary": "Seeed-Studio/platform-seeedboards example under examples/seeed-xiao-nrf54l15/zephyr-button/zephyr (esp-idf, zephyr)"
+    },
+    {
+      "id": "platform-seeedboards-examples-seeed-xiao-nrf54l15-zephyr-dmic-recorder-zephyr",
+      "repo": "Seeed-Studio/platform-seeedboards",
+      "branch": "main",
+      "title": "zephyr-dmic-recorder / zephyr",
+      "entryDir": "examples/seeed-xiao-nrf54l15/zephyr-dmic-recorder/zephyr",
+      "root": "examples",
+      "products": [
+        "xiao-nrf54l15"
+      ],
+      "frameworks": [
+        "esp-idf",
+        "zephyr"
+      ],
+      "hasReadme": false,
+      "hasManifest": false,
+      "markerScore": 16,
+      "keyFiles": [
+        "examples/seeed-xiao-nrf54l15/zephyr-dmic-recorder/zephyr/CMakeLists.txt",
+        "examples/seeed-xiao-nrf54l15/zephyr-dmic-recorder/zephyr/prj.conf",
+        "examples/seeed-xiao-nrf54l15/zephyr-dmic-recorder/zephyr/xiao_nrf54l15_nrf54l15_cpuapp.overlay",
+        "examples/seeed-xiao-nrf54l15/zephyr-dmic-recorder/zephyr/xiao_nrf54lm20a_nrf54lm20a_cpuapp.overlay"
+      ],
+      "githubUrl": "https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/seeed-xiao-nrf54l15/zephyr-dmic-recorder/zephyr",
+      "summary": "Seeed-Studio/platform-seeedboards example under examples/seeed-xiao-nrf54l15/zephyr-dmic-recorder/zephyr (esp-idf, zephyr)"
+    },
+    {
+      "id": "platform-seeedboards-examples-seeed-xiao-nrf54l15-zephyr-dmic-zephyr",
+      "repo": "Seeed-Studio/platform-seeedboards",
+      "branch": "main",
+      "title": "zephyr-dmic / zephyr",
+      "entryDir": "examples/seeed-xiao-nrf54l15/zephyr-dmic/zephyr",
+      "root": "examples",
+      "products": [
+        "xiao-nrf54l15"
+      ],
+      "frameworks": [
+        "esp-idf",
+        "zephyr"
+      ],
+      "hasReadme": false,
+      "hasManifest": false,
+      "markerScore": 16,
+      "keyFiles": [
+        "examples/seeed-xiao-nrf54l15/zephyr-dmic/zephyr/CMakeLists.txt",
+        "examples/seeed-xiao-nrf54l15/zephyr-dmic/zephyr/prj.conf",
+        "examples/seeed-xiao-nrf54l15/zephyr-dmic/zephyr/xiao_nrf54l15_nrf54l15_cpuapp.overlay"
+      ],
+      "githubUrl": "https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/seeed-xiao-nrf54l15/zephyr-dmic/zephyr",
+      "summary": "Seeed-Studio/platform-seeedboards example under examples/seeed-xiao-nrf54l15/zephyr-dmic/zephyr (esp-idf, zephyr)"
+    },
+    {
+      "id": "platform-seeedboards-examples-seeed-xiao-nrf54l15-zephyr-gpio-zephyr",
+      "repo": "Seeed-Studio/platform-seeedboards",
+      "branch": "main",
+      "title": "zephyr-gpio / zephyr",
+      "entryDir": "examples/seeed-xiao-nrf54l15/zephyr-gpio/zephyr",
+      "root": "examples",
+      "products": [
+        "xiao-nrf54l15"
+      ],
+      "frameworks": [
+        "esp-idf",
+        "zephyr"
+      ],
+      "hasReadme": false,
+      "hasManifest": false,
+      "markerScore": 16,
+      "keyFiles": [
+        "examples/seeed-xiao-nrf54l15/zephyr-gpio/zephyr/CMakeLists.txt",
+        "examples/seeed-xiao-nrf54l15/zephyr-gpio/zephyr/prj.conf",
+        "examples/seeed-xiao-nrf54l15/zephyr-gpio/zephyr/app.overlay"
+      ],
+      "githubUrl": "https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/seeed-xiao-nrf54l15/zephyr-gpio/zephyr",
+      "summary": "Seeed-Studio/platform-seeedboards example under examples/seeed-xiao-nrf54l15/zephyr-gpio/zephyr (esp-idf, zephyr)"
+    },
+    {
+      "id": "platform-seeedboards-examples-seeed-xiao-nrf54l15-zephyr-gps-zephyr",
+      "repo": "Seeed-Studio/platform-seeedboards",
+      "branch": "main",
+      "title": "zephyr-gps / zephyr",
+      "entryDir": "examples/seeed-xiao-nrf54l15/zephyr-gps/zephyr",
+      "root": "examples",
+      "products": [
+        "xiao-nrf54l15"
+      ],
+      "frameworks": [
+        "esp-idf",
+        "zephyr"
+      ],
+      "hasReadme": false,
+      "hasManifest": false,
+      "markerScore": 16,
+      "keyFiles": [
+        "examples/seeed-xiao-nrf54l15/zephyr-gps/zephyr/CMakeLists.txt",
+        "examples/seeed-xiao-nrf54l15/zephyr-gps/zephyr/prj.conf",
+        "examples/seeed-xiao-nrf54l15/zephyr-gps/zephyr/app.overlay"
+      ],
+      "githubUrl": "https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/seeed-xiao-nrf54l15/zephyr-gps/zephyr",
+      "summary": "Seeed-Studio/platform-seeedboards example under examples/seeed-xiao-nrf54l15/zephyr-gps/zephyr (esp-idf, zephyr)"
+    },
+    {
+      "id": "platform-seeedboards-examples-seeed-xiao-nrf54l15-zephyr-imu-zephyr",
+      "repo": "Seeed-Studio/platform-seeedboards",
+      "branch": "main",
+      "title": "zephyr-imu / zephyr",
+      "entryDir": "examples/seeed-xiao-nrf54l15/zephyr-imu/zephyr",
+      "root": "examples",
+      "products": [
+        "xiao-nrf54l15"
+      ],
+      "frameworks": [
+        "esp-idf",
+        "zephyr"
+      ],
+      "hasReadme": false,
+      "hasManifest": false,
+      "markerScore": 16,
+      "keyFiles": [
+        "examples/seeed-xiao-nrf54l15/zephyr-imu/zephyr/CMakeLists.txt",
+        "examples/seeed-xiao-nrf54l15/zephyr-imu/zephyr/prj.conf"
+      ],
+      "githubUrl": "https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/seeed-xiao-nrf54l15/zephyr-imu/zephyr",
+      "summary": "Seeed-Studio/platform-seeedboards example under examples/seeed-xiao-nrf54l15/zephyr-imu/zephyr (esp-idf, zephyr)"
+    },
+    {
+      "id": "platform-seeedboards-examples-seeed-xiao-nrf54l15-zephyr-lowpower-zephyr",
+      "repo": "Seeed-Studio/platform-seeedboards",
+      "branch": "main",
+      "title": "zephyr-lowpower / zephyr",
+      "entryDir": "examples/seeed-xiao-nrf54l15/zephyr-lowpower/zephyr",
+      "root": "examples",
+      "products": [
+        "xiao-nrf54l15"
+      ],
+      "frameworks": [
+        "esp-idf",
+        "zephyr"
+      ],
+      "hasReadme": false,
+      "hasManifest": false,
+      "markerScore": 16,
+      "keyFiles": [
+        "examples/seeed-xiao-nrf54l15/zephyr-lowpower/zephyr/CMakeLists.txt",
+        "examples/seeed-xiao-nrf54l15/zephyr-lowpower/zephyr/prj.conf"
+      ],
+      "githubUrl": "https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/seeed-xiao-nrf54l15/zephyr-lowpower/zephyr",
+      "summary": "Seeed-Studio/platform-seeedboards example under examples/seeed-xiao-nrf54l15/zephyr-lowpower/zephyr (esp-idf, zephyr)"
+    },
+    {
+      "id": "platform-seeedboards-examples-seeed-xiao-nrf54l15-zephyr-pwm-zephyr",
+      "repo": "Seeed-Studio/platform-seeedboards",
+      "branch": "main",
+      "title": "zephyr-pwm / zephyr",
+      "entryDir": "examples/seeed-xiao-nrf54l15/zephyr-pwm/zephyr",
+      "root": "examples",
+      "products": [
+        "xiao-nrf54l15"
+      ],
+      "frameworks": [
+        "esp-idf",
+        "zephyr"
+      ],
+      "hasReadme": false,
+      "hasManifest": false,
+      "markerScore": 16,
+      "keyFiles": [
+        "examples/seeed-xiao-nrf54l15/zephyr-pwm/zephyr/CMakeLists.txt",
+        "examples/seeed-xiao-nrf54l15/zephyr-pwm/zephyr/prj.conf",
+        "examples/seeed-xiao-nrf54l15/zephyr-pwm/zephyr/xiao_nrf54l15_nrf54l15_cpuapp.overlay",
+        "examples/seeed-xiao-nrf54l15/zephyr-pwm/zephyr/xiao_nrf54lm20a_nrf54lm20a_cpuapp.overlay"
+      ],
+      "githubUrl": "https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/seeed-xiao-nrf54l15/zephyr-pwm/zephyr",
+      "summary": "Seeed-Studio/platform-seeedboards example under examples/seeed-xiao-nrf54l15/zephyr-pwm/zephyr (esp-idf, zephyr)"
+    },
+    {
+      "id": "platform-seeedboards-examples-seeed-xiao-nrf54l15-zephyr-rfsw-zephyr",
+      "repo": "Seeed-Studio/platform-seeedboards",
+      "branch": "main",
+      "title": "zephyr-rfsw / zephyr",
+      "entryDir": "examples/seeed-xiao-nrf54l15/zephyr-rfsw/zephyr",
+      "root": "examples",
+      "products": [
+        "xiao-nrf54l15"
+      ],
+      "frameworks": [
+        "esp-idf",
+        "zephyr"
+      ],
+      "hasReadme": false,
+      "hasManifest": false,
+      "markerScore": 16,
+      "keyFiles": [
+        "examples/seeed-xiao-nrf54l15/zephyr-rfsw/zephyr/CMakeLists.txt",
+        "examples/seeed-xiao-nrf54l15/zephyr-rfsw/zephyr/prj.conf",
+        "examples/seeed-xiao-nrf54l15/zephyr-rfsw/zephyr/Kconfig"
+      ],
+      "githubUrl": "https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/seeed-xiao-nrf54l15/zephyr-rfsw/zephyr",
+      "summary": "Seeed-Studio/platform-seeedboards example under examples/seeed-xiao-nrf54l15/zephyr-rfsw/zephyr (esp-idf, zephyr)"
+    },
+    {
+      "id": "platform-seeedboards-examples-seeed-xiao-nrf54l15-zephyr-tapwake-zephyr",
+      "repo": "Seeed-Studio/platform-seeedboards",
+      "branch": "main",
+      "title": "zephyr-tapwake / zephyr",
+      "entryDir": "examples/seeed-xiao-nrf54l15/zephyr-tapwake/zephyr",
+      "root": "examples",
+      "products": [
+        "xiao-nrf54l15"
+      ],
+      "frameworks": [
+        "esp-idf",
+        "zephyr"
+      ],
+      "hasReadme": false,
+      "hasManifest": false,
+      "markerScore": 16,
+      "keyFiles": [
+        "examples/seeed-xiao-nrf54l15/zephyr-tapwake/zephyr/CMakeLists.txt",
+        "examples/seeed-xiao-nrf54l15/zephyr-tapwake/zephyr/prj.conf"
+      ],
+      "githubUrl": "https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/seeed-xiao-nrf54l15/zephyr-tapwake/zephyr",
+      "summary": "Seeed-Studio/platform-seeedboards example under examples/seeed-xiao-nrf54l15/zephyr-tapwake/zephyr (esp-idf, zephyr)"
+    },
+    {
       "id": "platform-seeedboards-examples-seeed-xiao-nrf54lm20a-v2-zephyr-blink-zephyr",
       "repo": "Seeed-Studio/platform-seeedboards",
       "branch": "main",
@@ -12829,6 +13350,374 @@
       ],
       "githubUrl": "https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/seeed-xiao-nrf54lm20a-v2/zephyr-npm1300-register-read/zephyr",
       "summary": "Seeed-Studio/platform-seeedboards example under examples/seeed-xiao-nrf54lm20a-v2/zephyr-npm1300-register-read/zephyr (esp-idf, zephyr)"
+    },
+    {
+      "id": "platform-seeedboards-examples-seeed-xiao-nrf54lm20a-zephyr-adc-zephyr",
+      "repo": "Seeed-Studio/platform-seeedboards",
+      "branch": "main",
+      "title": "zephyr-adc / zephyr",
+      "entryDir": "examples/seeed-xiao-nrf54lm20a/zephyr-adc/zephyr",
+      "root": "examples",
+      "products": [
+        "xiao-nrf54lm20a"
+      ],
+      "frameworks": [
+        "esp-idf",
+        "zephyr"
+      ],
+      "hasReadme": false,
+      "hasManifest": false,
+      "markerScore": 16,
+      "keyFiles": [
+        "examples/seeed-xiao-nrf54lm20a/zephyr-adc/zephyr/CMakeLists.txt",
+        "examples/seeed-xiao-nrf54lm20a/zephyr-adc/zephyr/prj.conf",
+        "examples/seeed-xiao-nrf54lm20a/zephyr-adc/zephyr/xiao_nrf54lm20a_nrf54lm20a_cpuapp.overlay"
+      ],
+      "githubUrl": "https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/seeed-xiao-nrf54lm20a/zephyr-adc/zephyr",
+      "summary": "Seeed-Studio/platform-seeedboards example under examples/seeed-xiao-nrf54lm20a/zephyr-adc/zephyr (esp-idf, zephyr)"
+    },
+    {
+      "id": "platform-seeedboards-examples-seeed-xiao-nrf54lm20a-zephyr-battery-zephyr",
+      "repo": "Seeed-Studio/platform-seeedboards",
+      "branch": "main",
+      "title": "zephyr-battery / zephyr",
+      "entryDir": "examples/seeed-xiao-nrf54lm20a/zephyr-battery/zephyr",
+      "root": "examples",
+      "products": [
+        "xiao-nrf54lm20a"
+      ],
+      "frameworks": [
+        "esp-idf",
+        "zephyr"
+      ],
+      "hasReadme": false,
+      "hasManifest": false,
+      "markerScore": 16,
+      "keyFiles": [
+        "examples/seeed-xiao-nrf54lm20a/zephyr-battery/zephyr/CMakeLists.txt",
+        "examples/seeed-xiao-nrf54lm20a/zephyr-battery/zephyr/prj.conf"
+      ],
+      "githubUrl": "https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/seeed-xiao-nrf54lm20a/zephyr-battery/zephyr",
+      "summary": "Seeed-Studio/platform-seeedboards example under examples/seeed-xiao-nrf54lm20a/zephyr-battery/zephyr (esp-idf, zephyr)"
+    },
+    {
+      "id": "platform-seeedboards-examples-seeed-xiao-nrf54lm20a-zephyr-ble-zephyr",
+      "repo": "Seeed-Studio/platform-seeedboards",
+      "branch": "main",
+      "title": "zephyr-ble / zephyr",
+      "entryDir": "examples/seeed-xiao-nrf54lm20a/zephyr-ble/zephyr",
+      "root": "examples",
+      "products": [
+        "xiao-nrf54lm20a"
+      ],
+      "frameworks": [
+        "esp-idf",
+        "zephyr"
+      ],
+      "hasReadme": false,
+      "hasManifest": false,
+      "markerScore": 16,
+      "keyFiles": [
+        "examples/seeed-xiao-nrf54lm20a/zephyr-ble/zephyr/CMakeLists.txt",
+        "examples/seeed-xiao-nrf54lm20a/zephyr-ble/zephyr/prj.conf"
+      ],
+      "githubUrl": "https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/seeed-xiao-nrf54lm20a/zephyr-ble/zephyr",
+      "summary": "Seeed-Studio/platform-seeedboards example under examples/seeed-xiao-nrf54lm20a/zephyr-ble/zephyr (esp-idf, zephyr)"
+    },
+    {
+      "id": "platform-seeedboards-examples-seeed-xiao-nrf54lm20a-zephyr-blink-zephyr",
+      "repo": "Seeed-Studio/platform-seeedboards",
+      "branch": "main",
+      "title": "zephyr-blink / zephyr",
+      "entryDir": "examples/seeed-xiao-nrf54lm20a/zephyr-blink/zephyr",
+      "root": "examples",
+      "products": [
+        "xiao-nrf54lm20a"
+      ],
+      "frameworks": [
+        "esp-idf",
+        "zephyr"
+      ],
+      "hasReadme": false,
+      "hasManifest": false,
+      "markerScore": 16,
+      "keyFiles": [
+        "examples/seeed-xiao-nrf54lm20a/zephyr-blink/zephyr/CMakeLists.txt",
+        "examples/seeed-xiao-nrf54lm20a/zephyr-blink/zephyr/prj.conf"
+      ],
+      "githubUrl": "https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/seeed-xiao-nrf54lm20a/zephyr-blink/zephyr",
+      "summary": "Seeed-Studio/platform-seeedboards example under examples/seeed-xiao-nrf54lm20a/zephyr-blink/zephyr (esp-idf, zephyr)"
+    },
+    {
+      "id": "platform-seeedboards-examples-seeed-xiao-nrf54lm20a-zephyr-button-zephyr",
+      "repo": "Seeed-Studio/platform-seeedboards",
+      "branch": "main",
+      "title": "zephyr-button / zephyr",
+      "entryDir": "examples/seeed-xiao-nrf54lm20a/zephyr-button/zephyr",
+      "root": "examples",
+      "products": [
+        "xiao-nrf54lm20a"
+      ],
+      "frameworks": [
+        "esp-idf",
+        "zephyr"
+      ],
+      "hasReadme": false,
+      "hasManifest": false,
+      "markerScore": 16,
+      "keyFiles": [
+        "examples/seeed-xiao-nrf54lm20a/zephyr-button/zephyr/CMakeLists.txt",
+        "examples/seeed-xiao-nrf54lm20a/zephyr-button/zephyr/prj.conf"
+      ],
+      "githubUrl": "https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/seeed-xiao-nrf54lm20a/zephyr-button/zephyr",
+      "summary": "Seeed-Studio/platform-seeedboards example under examples/seeed-xiao-nrf54lm20a/zephyr-button/zephyr (esp-idf, zephyr)"
+    },
+    {
+      "id": "platform-seeedboards-examples-seeed-xiao-nrf54lm20a-zephyr-dmic-recorder-zephyr",
+      "repo": "Seeed-Studio/platform-seeedboards",
+      "branch": "main",
+      "title": "zephyr-dmic-recorder / zephyr",
+      "entryDir": "examples/seeed-xiao-nrf54lm20a/zephyr-dmic-recorder/zephyr",
+      "root": "examples",
+      "products": [
+        "xiao-nrf54lm20a"
+      ],
+      "frameworks": [
+        "esp-idf",
+        "zephyr"
+      ],
+      "hasReadme": false,
+      "hasManifest": false,
+      "markerScore": 16,
+      "keyFiles": [
+        "examples/seeed-xiao-nrf54lm20a/zephyr-dmic-recorder/zephyr/CMakeLists.txt",
+        "examples/seeed-xiao-nrf54lm20a/zephyr-dmic-recorder/zephyr/prj.conf",
+        "examples/seeed-xiao-nrf54lm20a/zephyr-dmic-recorder/zephyr/xiao_nrf54l15_nrf54l15_cpuapp.overlay",
+        "examples/seeed-xiao-nrf54lm20a/zephyr-dmic-recorder/zephyr/xiao_nrf54lm20a_nrf54lm20a_cpuapp.overlay"
+      ],
+      "githubUrl": "https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/seeed-xiao-nrf54lm20a/zephyr-dmic-recorder/zephyr",
+      "summary": "Seeed-Studio/platform-seeedboards example under examples/seeed-xiao-nrf54lm20a/zephyr-dmic-recorder/zephyr (esp-idf, zephyr)"
+    },
+    {
+      "id": "platform-seeedboards-examples-seeed-xiao-nrf54lm20a-zephyr-dmic-zephyr",
+      "repo": "Seeed-Studio/platform-seeedboards",
+      "branch": "main",
+      "title": "zephyr-dmic / zephyr",
+      "entryDir": "examples/seeed-xiao-nrf54lm20a/zephyr-dmic/zephyr",
+      "root": "examples",
+      "products": [
+        "xiao-nrf54lm20a"
+      ],
+      "frameworks": [
+        "esp-idf",
+        "zephyr"
+      ],
+      "hasReadme": false,
+      "hasManifest": false,
+      "markerScore": 16,
+      "keyFiles": [
+        "examples/seeed-xiao-nrf54lm20a/zephyr-dmic/zephyr/CMakeLists.txt",
+        "examples/seeed-xiao-nrf54lm20a/zephyr-dmic/zephyr/prj.conf",
+        "examples/seeed-xiao-nrf54lm20a/zephyr-dmic/zephyr/xiao_nrf54lm20a_nrf54lm20a_cpuapp.overlay"
+      ],
+      "githubUrl": "https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/seeed-xiao-nrf54lm20a/zephyr-dmic/zephyr",
+      "summary": "Seeed-Studio/platform-seeedboards example under examples/seeed-xiao-nrf54lm20a/zephyr-dmic/zephyr (esp-idf, zephyr)"
+    },
+    {
+      "id": "platform-seeedboards-examples-seeed-xiao-nrf54lm20a-zephyr-gpio-zephyr",
+      "repo": "Seeed-Studio/platform-seeedboards",
+      "branch": "main",
+      "title": "zephyr-gpio / zephyr",
+      "entryDir": "examples/seeed-xiao-nrf54lm20a/zephyr-gpio/zephyr",
+      "root": "examples",
+      "products": [
+        "xiao-nrf54lm20a"
+      ],
+      "frameworks": [
+        "esp-idf",
+        "zephyr"
+      ],
+      "hasReadme": false,
+      "hasManifest": false,
+      "markerScore": 16,
+      "keyFiles": [
+        "examples/seeed-xiao-nrf54lm20a/zephyr-gpio/zephyr/CMakeLists.txt",
+        "examples/seeed-xiao-nrf54lm20a/zephyr-gpio/zephyr/prj.conf",
+        "examples/seeed-xiao-nrf54lm20a/zephyr-gpio/zephyr/app.overlay"
+      ],
+      "githubUrl": "https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/seeed-xiao-nrf54lm20a/zephyr-gpio/zephyr",
+      "summary": "Seeed-Studio/platform-seeedboards example under examples/seeed-xiao-nrf54lm20a/zephyr-gpio/zephyr (esp-idf, zephyr)"
+    },
+    {
+      "id": "platform-seeedboards-examples-seeed-xiao-nrf54lm20a-zephyr-gps-zephyr",
+      "repo": "Seeed-Studio/platform-seeedboards",
+      "branch": "main",
+      "title": "zephyr-gps / zephyr",
+      "entryDir": "examples/seeed-xiao-nrf54lm20a/zephyr-gps/zephyr",
+      "root": "examples",
+      "products": [
+        "xiao-nrf54lm20a"
+      ],
+      "frameworks": [
+        "esp-idf",
+        "zephyr"
+      ],
+      "hasReadme": false,
+      "hasManifest": false,
+      "markerScore": 16,
+      "keyFiles": [
+        "examples/seeed-xiao-nrf54lm20a/zephyr-gps/zephyr/CMakeLists.txt",
+        "examples/seeed-xiao-nrf54lm20a/zephyr-gps/zephyr/prj.conf",
+        "examples/seeed-xiao-nrf54lm20a/zephyr-gps/zephyr/app.overlay"
+      ],
+      "githubUrl": "https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/seeed-xiao-nrf54lm20a/zephyr-gps/zephyr",
+      "summary": "Seeed-Studio/platform-seeedboards example under examples/seeed-xiao-nrf54lm20a/zephyr-gps/zephyr (esp-idf, zephyr)"
+    },
+    {
+      "id": "platform-seeedboards-examples-seeed-xiao-nrf54lm20a-zephyr-imu-zephyr",
+      "repo": "Seeed-Studio/platform-seeedboards",
+      "branch": "main",
+      "title": "zephyr-imu / zephyr",
+      "entryDir": "examples/seeed-xiao-nrf54lm20a/zephyr-imu/zephyr",
+      "root": "examples",
+      "products": [
+        "xiao-nrf54lm20a"
+      ],
+      "frameworks": [
+        "esp-idf",
+        "zephyr"
+      ],
+      "hasReadme": false,
+      "hasManifest": false,
+      "markerScore": 16,
+      "keyFiles": [
+        "examples/seeed-xiao-nrf54lm20a/zephyr-imu/zephyr/CMakeLists.txt",
+        "examples/seeed-xiao-nrf54lm20a/zephyr-imu/zephyr/prj.conf"
+      ],
+      "githubUrl": "https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/seeed-xiao-nrf54lm20a/zephyr-imu/zephyr",
+      "summary": "Seeed-Studio/platform-seeedboards example under examples/seeed-xiao-nrf54lm20a/zephyr-imu/zephyr (esp-idf, zephyr)"
+    },
+    {
+      "id": "platform-seeedboards-examples-seeed-xiao-nrf54lm20a-zephyr-lowpower-zephyr",
+      "repo": "Seeed-Studio/platform-seeedboards",
+      "branch": "main",
+      "title": "zephyr-lowpower / zephyr",
+      "entryDir": "examples/seeed-xiao-nrf54lm20a/zephyr-lowpower/zephyr",
+      "root": "examples",
+      "products": [
+        "xiao-nrf54lm20a"
+      ],
+      "frameworks": [
+        "esp-idf",
+        "zephyr"
+      ],
+      "hasReadme": false,
+      "hasManifest": false,
+      "markerScore": 16,
+      "keyFiles": [
+        "examples/seeed-xiao-nrf54lm20a/zephyr-lowpower/zephyr/CMakeLists.txt",
+        "examples/seeed-xiao-nrf54lm20a/zephyr-lowpower/zephyr/prj.conf"
+      ],
+      "githubUrl": "https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/seeed-xiao-nrf54lm20a/zephyr-lowpower/zephyr",
+      "summary": "Seeed-Studio/platform-seeedboards example under examples/seeed-xiao-nrf54lm20a/zephyr-lowpower/zephyr (esp-idf, zephyr)"
+    },
+    {
+      "id": "platform-seeedboards-examples-seeed-xiao-nrf54lm20a-zephyr-npm1300-register-read-zephyr",
+      "repo": "Seeed-Studio/platform-seeedboards",
+      "branch": "main",
+      "title": "zephyr-npm1300-register-read / zephyr",
+      "entryDir": "examples/seeed-xiao-nrf54lm20a/zephyr-npm1300-register-read/zephyr",
+      "root": "examples",
+      "products": [
+        "xiao-nrf54lm20a"
+      ],
+      "frameworks": [
+        "esp-idf",
+        "zephyr"
+      ],
+      "hasReadme": false,
+      "hasManifest": false,
+      "markerScore": 16,
+      "keyFiles": [
+        "examples/seeed-xiao-nrf54lm20a/zephyr-npm1300-register-read/zephyr/CMakeLists.txt",
+        "examples/seeed-xiao-nrf54lm20a/zephyr-npm1300-register-read/zephyr/prj.conf"
+      ],
+      "githubUrl": "https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/seeed-xiao-nrf54lm20a/zephyr-npm1300-register-read/zephyr",
+      "summary": "Seeed-Studio/platform-seeedboards example under examples/seeed-xiao-nrf54lm20a/zephyr-npm1300-register-read/zephyr (esp-idf, zephyr)"
+    },
+    {
+      "id": "platform-seeedboards-examples-seeed-xiao-nrf54lm20a-zephyr-pwm-zephyr",
+      "repo": "Seeed-Studio/platform-seeedboards",
+      "branch": "main",
+      "title": "zephyr-pwm / zephyr",
+      "entryDir": "examples/seeed-xiao-nrf54lm20a/zephyr-pwm/zephyr",
+      "root": "examples",
+      "products": [
+        "xiao-nrf54lm20a"
+      ],
+      "frameworks": [
+        "esp-idf",
+        "zephyr"
+      ],
+      "hasReadme": false,
+      "hasManifest": false,
+      "markerScore": 16,
+      "keyFiles": [
+        "examples/seeed-xiao-nrf54lm20a/zephyr-pwm/zephyr/CMakeLists.txt",
+        "examples/seeed-xiao-nrf54lm20a/zephyr-pwm/zephyr/prj.conf",
+        "examples/seeed-xiao-nrf54lm20a/zephyr-pwm/zephyr/xiao_nrf54l15_nrf54l15_cpuapp.overlay",
+        "examples/seeed-xiao-nrf54lm20a/zephyr-pwm/zephyr/xiao_nrf54lm20a_nrf54lm20a_cpuapp.overlay"
+      ],
+      "githubUrl": "https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/seeed-xiao-nrf54lm20a/zephyr-pwm/zephyr",
+      "summary": "Seeed-Studio/platform-seeedboards example under examples/seeed-xiao-nrf54lm20a/zephyr-pwm/zephyr (esp-idf, zephyr)"
+    },
+    {
+      "id": "platform-seeedboards-examples-seeed-xiao-nrf54lm20a-zephyr-tapwake-zephyr",
+      "repo": "Seeed-Studio/platform-seeedboards",
+      "branch": "main",
+      "title": "zephyr-tapwake / zephyr",
+      "entryDir": "examples/seeed-xiao-nrf54lm20a/zephyr-tapwake/zephyr",
+      "root": "examples",
+      "products": [
+        "xiao-nrf54lm20a"
+      ],
+      "frameworks": [
+        "esp-idf",
+        "zephyr"
+      ],
+      "hasReadme": false,
+      "hasManifest": false,
+      "markerScore": 16,
+      "keyFiles": [
+        "examples/seeed-xiao-nrf54lm20a/zephyr-tapwake/zephyr/CMakeLists.txt",
+        "examples/seeed-xiao-nrf54lm20a/zephyr-tapwake/zephyr/prj.conf"
+      ],
+      "githubUrl": "https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/seeed-xiao-nrf54lm20a/zephyr-tapwake/zephyr",
+      "summary": "Seeed-Studio/platform-seeedboards example under examples/seeed-xiao-nrf54lm20a/zephyr-tapwake/zephyr (esp-idf, zephyr)"
+    },
+    {
+      "id": "platform-seeedboards-examples-seeed-xiao-nrf54lm20a-zephyr-uart-zephyr",
+      "repo": "Seeed-Studio/platform-seeedboards",
+      "branch": "main",
+      "title": "zephyr-uart / zephyr",
+      "entryDir": "examples/seeed-xiao-nrf54lm20a/zephyr-uart/zephyr",
+      "root": "examples",
+      "products": [
+        "xiao-nrf54lm20a"
+      ],
+      "frameworks": [
+        "esp-idf",
+        "zephyr"
+      ],
+      "hasReadme": false,
+      "hasManifest": false,
+      "markerScore": 16,
+      "keyFiles": [
+        "examples/seeed-xiao-nrf54lm20a/zephyr-uart/zephyr/CMakeLists.txt",
+        "examples/seeed-xiao-nrf54lm20a/zephyr-uart/zephyr/prj.conf"
+      ],
+      "githubUrl": "https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/seeed-xiao-nrf54lm20a/zephyr-uart/zephyr",
+      "summary": "Seeed-Studio/platform-seeedboards example under examples/seeed-xiao-nrf54lm20a/zephyr-uart/zephyr (esp-idf, zephyr)"
     },
     {
       "id": "platform-seeedboards-examples-seeed-xiao-nrf54lm20b-edgeai-classification-zephyr",
@@ -13134,31 +14023,6 @@
       "summary": "Seeed-Studio/platform-seeedboards example under examples/seeed-xiao-stm32c5/zephyr-adc/zephyr (esp-idf, zephyr)"
     },
     {
-      "id": "platform-seeedboards-examples-seeed-xiao-stm32c5-zephyr-all-zephyr",
-      "repo": "Seeed-Studio/platform-seeedboards",
-      "branch": "main",
-      "title": "zephyr-all / zephyr",
-      "entryDir": "examples/seeed-xiao-stm32c5/zephyr-all/zephyr",
-      "root": "examples",
-      "products": [
-        "xiao-stm32c5"
-      ],
-      "frameworks": [
-        "esp-idf",
-        "zephyr"
-      ],
-      "hasReadme": false,
-      "hasManifest": false,
-      "markerScore": 16,
-      "keyFiles": [
-        "examples/seeed-xiao-stm32c5/zephyr-all/zephyr/CMakeLists.txt",
-        "examples/seeed-xiao-stm32c5/zephyr-all/zephyr/prj.conf",
-        "examples/seeed-xiao-stm32c5/zephyr-all/zephyr/app.overlay"
-      ],
-      "githubUrl": "https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/seeed-xiao-stm32c5/zephyr-all/zephyr",
-      "summary": "Seeed-Studio/platform-seeedboards example under examples/seeed-xiao-stm32c5/zephyr-all/zephyr (esp-idf, zephyr)"
-    },
-    {
       "id": "platform-seeedboards-examples-seeed-xiao-stm32c5-zephyr-battery-voltage-zephyr",
       "repo": "Seeed-Studio/platform-seeedboards",
       "branch": "main",
@@ -13287,54 +14151,6 @@
       "summary": "Seeed-Studio/platform-seeedboards example under examples/seeed-xiao-stm32c5/zephyr-can/zephyr-can-bridge-slcan (platformio, other)"
     },
     {
-      "id": "platform-seeedboards-examples-seeed-xiao-stm32c5-zephyr-crystal-mco-output-zephyr",
-      "repo": "Seeed-Studio/platform-seeedboards",
-      "branch": "main",
-      "title": "zephyr-crystal-mco-output / zephyr",
-      "entryDir": "examples/seeed-xiao-stm32c5/zephyr-crystal-mco-output/zephyr",
-      "root": "examples",
-      "products": [
-        "xiao-stm32c5"
-      ],
-      "frameworks": [
-        "esp-idf",
-        "zephyr"
-      ],
-      "hasReadme": false,
-      "hasManifest": false,
-      "markerScore": 16,
-      "keyFiles": [
-        "examples/seeed-xiao-stm32c5/zephyr-crystal-mco-output/zephyr/CMakeLists.txt",
-        "examples/seeed-xiao-stm32c5/zephyr-crystal-mco-output/zephyr/prj.conf"
-      ],
-      "githubUrl": "https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/seeed-xiao-stm32c5/zephyr-crystal-mco-output/zephyr",
-      "summary": "Seeed-Studio/platform-seeedboards example under examples/seeed-xiao-stm32c5/zephyr-crystal-mco-output/zephyr (esp-idf, zephyr)"
-    },
-    {
-      "id": "platform-seeedboards-examples-seeed-xiao-stm32c5-zephyr-empty-zephyr",
-      "repo": "Seeed-Studio/platform-seeedboards",
-      "branch": "main",
-      "title": "zephyr-empty / zephyr",
-      "entryDir": "examples/seeed-xiao-stm32c5/zephyr-empty/zephyr",
-      "root": "examples",
-      "products": [
-        "xiao-stm32c5"
-      ],
-      "frameworks": [
-        "esp-idf",
-        "zephyr"
-      ],
-      "hasReadme": false,
-      "hasManifest": false,
-      "markerScore": 16,
-      "keyFiles": [
-        "examples/seeed-xiao-stm32c5/zephyr-empty/zephyr/CMakeLists.txt",
-        "examples/seeed-xiao-stm32c5/zephyr-empty/zephyr/prj.conf"
-      ],
-      "githubUrl": "https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/seeed-xiao-stm32c5/zephyr-empty/zephyr",
-      "summary": "Seeed-Studio/platform-seeedboards example under examples/seeed-xiao-stm32c5/zephyr-empty/zephyr (esp-idf, zephyr)"
-    },
-    {
       "id": "platform-seeedboards-examples-seeed-xiao-stm32c5-zephyr-external-flash-zephyr",
       "repo": "Seeed-Studio/platform-seeedboards",
       "branch": "main",
@@ -13357,55 +14173,6 @@
       ],
       "githubUrl": "https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/seeed-xiao-stm32c5/zephyr-external-flash/zephyr",
       "summary": "Seeed-Studio/platform-seeedboards example under examples/seeed-xiao-stm32c5/zephyr-external-flash/zephyr (esp-idf, zephyr)"
-    },
-    {
-      "id": "platform-seeedboards-examples-seeed-xiao-stm32c5-zephyr-gpio-all-pins-cdc-zephyr",
-      "repo": "Seeed-Studio/platform-seeedboards",
-      "branch": "main",
-      "title": "zephyr-gpio-all-pins-cdc / zephyr",
-      "entryDir": "examples/seeed-xiao-stm32c5/zephyr-gpio-all-pins-cdc/zephyr",
-      "root": "examples",
-      "products": [
-        "xiao-stm32c5"
-      ],
-      "frameworks": [
-        "esp-idf",
-        "zephyr"
-      ],
-      "hasReadme": false,
-      "hasManifest": false,
-      "markerScore": 16,
-      "keyFiles": [
-        "examples/seeed-xiao-stm32c5/zephyr-gpio-all-pins-cdc/zephyr/CMakeLists.txt",
-        "examples/seeed-xiao-stm32c5/zephyr-gpio-all-pins-cdc/zephyr/prj.conf",
-        "examples/seeed-xiao-stm32c5/zephyr-gpio-all-pins-cdc/zephyr/app.overlay"
-      ],
-      "githubUrl": "https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/seeed-xiao-stm32c5/zephyr-gpio-all-pins-cdc/zephyr",
-      "summary": "Seeed-Studio/platform-seeedboards example under examples/seeed-xiao-stm32c5/zephyr-gpio-all-pins-cdc/zephyr (esp-idf, zephyr)"
-    },
-    {
-      "id": "platform-seeedboards-examples-seeed-xiao-stm32c5-zephyr-imu-6axis-interrupt-zephyr",
-      "repo": "Seeed-Studio/platform-seeedboards",
-      "branch": "main",
-      "title": "zephyr-imu-6axis-interrupt / zephyr",
-      "entryDir": "examples/seeed-xiao-stm32c5/zephyr-imu-6axis-interrupt/zephyr",
-      "root": "examples",
-      "products": [
-        "xiao-stm32c5"
-      ],
-      "frameworks": [
-        "esp-idf",
-        "zephyr"
-      ],
-      "hasReadme": false,
-      "hasManifest": false,
-      "markerScore": 16,
-      "keyFiles": [
-        "examples/seeed-xiao-stm32c5/zephyr-imu-6axis-interrupt/zephyr/CMakeLists.txt",
-        "examples/seeed-xiao-stm32c5/zephyr-imu-6axis-interrupt/zephyr/prj.conf"
-      ],
-      "githubUrl": "https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/seeed-xiao-stm32c5/zephyr-imu-6axis-interrupt/zephyr",
-      "summary": "Seeed-Studio/platform-seeedboards example under examples/seeed-xiao-stm32c5/zephyr-imu-6axis-interrupt/zephyr (esp-idf, zephyr)"
     },
     {
       "id": "platform-seeedboards-examples-seeed-xiao-stm32c5-zephyr-imu-temp-pid-6axis-zephyr",
@@ -13482,56 +14249,6 @@
       "summary": "Seeed-Studio/platform-seeedboards example under examples/seeed-xiao-stm32c5/zephyr-rtc/zephyr (esp-idf, zephyr)"
     },
     {
-      "id": "platform-seeedboards-examples-seeed-xiao-stm32c5-zephyr-uart-echo-1m-zephyr",
-      "repo": "Seeed-Studio/platform-seeedboards",
-      "branch": "main",
-      "title": "zephyr-uart-echo-1m / zephyr",
-      "entryDir": "examples/seeed-xiao-stm32c5/zephyr-uart-echo-1m/zephyr",
-      "root": "examples",
-      "products": [
-        "xiao-stm32c5"
-      ],
-      "frameworks": [
-        "esp-idf",
-        "zephyr"
-      ],
-      "hasReadme": false,
-      "hasManifest": false,
-      "markerScore": 16,
-      "keyFiles": [
-        "examples/seeed-xiao-stm32c5/zephyr-uart-echo-1m/zephyr/CMakeLists.txt",
-        "examples/seeed-xiao-stm32c5/zephyr-uart-echo-1m/zephyr/prj.conf",
-        "examples/seeed-xiao-stm32c5/zephyr-uart-echo-1m/zephyr/app.overlay"
-      ],
-      "githubUrl": "https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/seeed-xiao-stm32c5/zephyr-uart-echo-1m/zephyr",
-      "summary": "Seeed-Studio/platform-seeedboards example under examples/seeed-xiao-stm32c5/zephyr-uart-echo-1m/zephyr (esp-idf, zephyr)"
-    },
-    {
-      "id": "platform-seeedboards-examples-seeed-xiao-stm32c5-zephyr-usb-cdc-echo-zephyr",
-      "repo": "Seeed-Studio/platform-seeedboards",
-      "branch": "main",
-      "title": "zephyr-usb-cdc-echo / zephyr",
-      "entryDir": "examples/seeed-xiao-stm32c5/zephyr-usb-cdc-echo/zephyr",
-      "root": "examples",
-      "products": [
-        "xiao-stm32c5"
-      ],
-      "frameworks": [
-        "esp-idf",
-        "zephyr"
-      ],
-      "hasReadme": false,
-      "hasManifest": false,
-      "markerScore": 16,
-      "keyFiles": [
-        "examples/seeed-xiao-stm32c5/zephyr-usb-cdc-echo/zephyr/CMakeLists.txt",
-        "examples/seeed-xiao-stm32c5/zephyr-usb-cdc-echo/zephyr/prj.conf",
-        "examples/seeed-xiao-stm32c5/zephyr-usb-cdc-echo/zephyr/app.overlay"
-      ],
-      "githubUrl": "https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/seeed-xiao-stm32c5/zephyr-usb-cdc-echo/zephyr",
-      "summary": "Seeed-Studio/platform-seeedboards example under examples/seeed-xiao-stm32c5/zephyr-usb-cdc-echo/zephyr (esp-idf, zephyr)"
-    },
-    {
       "id": "platform-seeedboards-examples-seeed-xiao-stm32c5-zephyr-watchdog-zephyr",
       "repo": "Seeed-Studio/platform-seeedboards",
       "branch": "main",
@@ -13554,893 +14271,6 @@
       ],
       "githubUrl": "https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/seeed-xiao-stm32c5/zephyr-watchdog/zephyr",
       "summary": "Seeed-Studio/platform-seeedboards example under examples/seeed-xiao-stm32c5/zephyr-watchdog/zephyr (esp-idf, zephyr)"
-    },
-    {
-      "id": "platform-seeedboards-examples-xiao-nrf54lm20a-ble-zephyr-ble-zephyr",
-      "repo": "Seeed-Studio/platform-seeedboards",
-      "branch": "main",
-      "title": "zephyr-ble / zephyr",
-      "entryDir": "examples/xiao_nrf54lm20a_ble/zephyr-ble/zephyr",
-      "root": "examples",
-      "products": [
-        "xiao-nrf54lm20a"
-      ],
-      "frameworks": [
-        "esp-idf",
-        "zephyr"
-      ],
-      "hasReadme": false,
-      "hasManifest": false,
-      "markerScore": 16,
-      "keyFiles": [
-        "examples/xiao_nrf54lm20a_ble/zephyr-ble/zephyr/CMakeLists.txt",
-        "examples/xiao_nrf54lm20a_ble/zephyr-ble/zephyr/prj.conf"
-      ],
-      "githubUrl": "https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/xiao_nrf54lm20a_ble/zephyr-ble/zephyr",
-      "summary": "Seeed-Studio/platform-seeedboards example under examples/xiao_nrf54lm20a_ble/zephyr-ble/zephyr (esp-idf, zephyr)"
-    },
-    {
-      "id": "platform-seeedboards-examples-zephyr-adc-zephyr",
-      "repo": "Seeed-Studio/platform-seeedboards",
-      "branch": "main",
-      "title": "zephyr-adc / zephyr",
-      "entryDir": "examples/zephyr-adc/zephyr",
-      "root": "examples",
-      "products": [
-        "xiao",
-        "wio-terminal",
-        "seeeduino",
-        "reterminal-e1001",
-        "reterminal-e1002",
-        "reterminal-e1003",
-        "reterminal-e1004"
-      ],
-      "frameworks": [
-        "esp-idf",
-        "zephyr"
-      ],
-      "hasReadme": false,
-      "hasManifest": false,
-      "markerScore": 16,
-      "keyFiles": [
-        "examples/zephyr-adc/zephyr/CMakeLists.txt",
-        "examples/zephyr-adc/zephyr/prj.conf",
-        "examples/zephyr-adc/zephyr/xiao_nrf54l15_nrf54l15_cpuapp.overlay",
-        "examples/zephyr-adc/zephyr/xiao_nrf54lm20a_nrf54lm20a_cpuapp.overlay"
-      ],
-      "githubUrl": "https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/zephyr-adc/zephyr",
-      "summary": "Seeed-Studio/platform-seeedboards example under examples/zephyr-adc/zephyr (esp-idf, zephyr)"
-    },
-    {
-      "id": "platform-seeedboards-examples-zephyr-battery-zephyr",
-      "repo": "Seeed-Studio/platform-seeedboards",
-      "branch": "main",
-      "title": "zephyr-battery / zephyr",
-      "entryDir": "examples/zephyr-battery/zephyr",
-      "root": "examples",
-      "products": [
-        "xiao",
-        "wio-terminal",
-        "seeeduino",
-        "reterminal-e1001",
-        "reterminal-e1002",
-        "reterminal-e1003",
-        "reterminal-e1004"
-      ],
-      "frameworks": [
-        "esp-idf",
-        "zephyr"
-      ],
-      "hasReadme": false,
-      "hasManifest": false,
-      "markerScore": 16,
-      "keyFiles": [
-        "examples/zephyr-battery/zephyr/CMakeLists.txt",
-        "examples/zephyr-battery/zephyr/prj.conf"
-      ],
-      "githubUrl": "https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/zephyr-battery/zephyr",
-      "summary": "Seeed-Studio/platform-seeedboards example under examples/zephyr-battery/zephyr (esp-idf, zephyr)"
-    },
-    {
-      "id": "platform-seeedboards-examples-zephyr-ble-lbs-lbs-central-zephyr",
-      "repo": "Seeed-Studio/platform-seeedboards",
-      "branch": "main",
-      "title": "lbs-central / zephyr",
-      "entryDir": "examples/zephyr-ble-lbs/lbs-central/zephyr",
-      "root": "examples",
-      "products": [
-        "xiao",
-        "wio-terminal",
-        "seeeduino",
-        "reterminal-e1001",
-        "reterminal-e1002",
-        "reterminal-e1003",
-        "reterminal-e1004"
-      ],
-      "frameworks": [
-        "esp-idf",
-        "zephyr"
-      ],
-      "hasReadme": false,
-      "hasManifest": false,
-      "markerScore": 16,
-      "keyFiles": [
-        "examples/zephyr-ble-lbs/lbs-central/zephyr/CMakeLists.txt",
-        "examples/zephyr-ble-lbs/lbs-central/zephyr/prj.conf"
-      ],
-      "githubUrl": "https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/zephyr-ble-lbs/lbs-central/zephyr",
-      "summary": "Seeed-Studio/platform-seeedboards example under examples/zephyr-ble-lbs/lbs-central/zephyr (esp-idf, zephyr)"
-    },
-    {
-      "id": "platform-seeedboards-examples-zephyr-ble-lbs-lbs-peripheral-zephyr",
-      "repo": "Seeed-Studio/platform-seeedboards",
-      "branch": "main",
-      "title": "lbs-peripheral / zephyr",
-      "entryDir": "examples/zephyr-ble-lbs/lbs-peripheral/zephyr",
-      "root": "examples",
-      "products": [
-        "xiao",
-        "wio-terminal",
-        "seeeduino",
-        "reterminal-e1001",
-        "reterminal-e1002",
-        "reterminal-e1003",
-        "reterminal-e1004"
-      ],
-      "frameworks": [
-        "esp-idf",
-        "zephyr"
-      ],
-      "hasReadme": false,
-      "hasManifest": false,
-      "markerScore": 16,
-      "keyFiles": [
-        "examples/zephyr-ble-lbs/lbs-peripheral/zephyr/CMakeLists.txt",
-        "examples/zephyr-ble-lbs/lbs-peripheral/zephyr/prj.conf"
-      ],
-      "githubUrl": "https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/zephyr-ble-lbs/lbs-peripheral/zephyr",
-      "summary": "Seeed-Studio/platform-seeedboards example under examples/zephyr-ble-lbs/lbs-peripheral/zephyr (esp-idf, zephyr)"
-    },
-    {
-      "id": "platform-seeedboards-examples-zephyr-ble-zephyr",
-      "repo": "Seeed-Studio/platform-seeedboards",
-      "branch": "main",
-      "title": "zephyr-ble / zephyr",
-      "entryDir": "examples/zephyr-ble/zephyr",
-      "root": "examples",
-      "products": [
-        "xiao",
-        "wio-terminal",
-        "seeeduino",
-        "reterminal-e1001",
-        "reterminal-e1002",
-        "reterminal-e1003",
-        "reterminal-e1004"
-      ],
-      "frameworks": [
-        "esp-idf",
-        "zephyr"
-      ],
-      "hasReadme": false,
-      "hasManifest": false,
-      "markerScore": 16,
-      "keyFiles": [
-        "examples/zephyr-ble/zephyr/CMakeLists.txt",
-        "examples/zephyr-ble/zephyr/prj.conf"
-      ],
-      "githubUrl": "https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/zephyr-ble/zephyr",
-      "summary": "Seeed-Studio/platform-seeedboards example under examples/zephyr-ble/zephyr (esp-idf, zephyr)"
-    },
-    {
-      "id": "platform-seeedboards-examples-zephyr-blink-zephyr",
-      "repo": "Seeed-Studio/platform-seeedboards",
-      "branch": "main",
-      "title": "zephyr-blink / zephyr",
-      "entryDir": "examples/zephyr-blink/zephyr",
-      "root": "examples",
-      "products": [
-        "xiao",
-        "wio-terminal",
-        "seeeduino",
-        "reterminal-e1001",
-        "reterminal-e1002",
-        "reterminal-e1003",
-        "reterminal-e1004"
-      ],
-      "frameworks": [
-        "esp-idf",
-        "zephyr"
-      ],
-      "hasReadme": false,
-      "hasManifest": false,
-      "markerScore": 16,
-      "keyFiles": [
-        "examples/zephyr-blink/zephyr/CMakeLists.txt",
-        "examples/zephyr-blink/zephyr/prj.conf"
-      ],
-      "githubUrl": "https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/zephyr-blink/zephyr",
-      "summary": "Seeed-Studio/platform-seeedboards example under examples/zephyr-blink/zephyr (esp-idf, zephyr)"
-    },
-    {
-      "id": "platform-seeedboards-examples-zephyr-button-zephyr",
-      "repo": "Seeed-Studio/platform-seeedboards",
-      "branch": "main",
-      "title": "zephyr-button / zephyr",
-      "entryDir": "examples/zephyr-button/zephyr",
-      "root": "examples",
-      "products": [
-        "xiao",
-        "wio-terminal",
-        "seeeduino",
-        "reterminal-e1001",
-        "reterminal-e1002",
-        "reterminal-e1003",
-        "reterminal-e1004"
-      ],
-      "frameworks": [
-        "esp-idf",
-        "zephyr"
-      ],
-      "hasReadme": false,
-      "hasManifest": false,
-      "markerScore": 16,
-      "keyFiles": [
-        "examples/zephyr-button/zephyr/CMakeLists.txt",
-        "examples/zephyr-button/zephyr/prj.conf"
-      ],
-      "githubUrl": "https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/zephyr-button/zephyr",
-      "summary": "Seeed-Studio/platform-seeedboards example under examples/zephyr-button/zephyr (esp-idf, zephyr)"
-    },
-    {
-      "id": "platform-seeedboards-examples-zephyr-dmic-recorder-zephyr",
-      "repo": "Seeed-Studio/platform-seeedboards",
-      "branch": "main",
-      "title": "zephyr-dmic-recorder / zephyr",
-      "entryDir": "examples/zephyr-dmic-recorder/zephyr",
-      "root": "examples",
-      "products": [
-        "xiao",
-        "wio-terminal",
-        "seeeduino",
-        "reterminal-e1001",
-        "reterminal-e1002",
-        "reterminal-e1003",
-        "reterminal-e1004"
-      ],
-      "frameworks": [
-        "esp-idf",
-        "zephyr"
-      ],
-      "hasReadme": false,
-      "hasManifest": false,
-      "markerScore": 16,
-      "keyFiles": [
-        "examples/zephyr-dmic-recorder/zephyr/CMakeLists.txt",
-        "examples/zephyr-dmic-recorder/zephyr/prj.conf",
-        "examples/zephyr-dmic-recorder/zephyr/xiao_nrf54l15_nrf54l15_cpuapp.overlay",
-        "examples/zephyr-dmic-recorder/zephyr/xiao_nrf54lm20a_nrf54lm20a_cpuapp.overlay"
-      ],
-      "githubUrl": "https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/zephyr-dmic-recorder/zephyr",
-      "summary": "Seeed-Studio/platform-seeedboards example under examples/zephyr-dmic-recorder/zephyr (esp-idf, zephyr)"
-    },
-    {
-      "id": "platform-seeedboards-examples-zephyr-dmic-zephyr",
-      "repo": "Seeed-Studio/platform-seeedboards",
-      "branch": "main",
-      "title": "zephyr-dmic / zephyr",
-      "entryDir": "examples/zephyr-dmic/zephyr",
-      "root": "examples",
-      "products": [
-        "xiao",
-        "wio-terminal",
-        "seeeduino",
-        "reterminal-e1001",
-        "reterminal-e1002",
-        "reterminal-e1003",
-        "reterminal-e1004"
-      ],
-      "frameworks": [
-        "esp-idf",
-        "zephyr"
-      ],
-      "hasReadme": false,
-      "hasManifest": false,
-      "markerScore": 16,
-      "keyFiles": [
-        "examples/zephyr-dmic/zephyr/CMakeLists.txt",
-        "examples/zephyr-dmic/zephyr/prj.conf",
-        "examples/zephyr-dmic/zephyr/xiao_nrf54l15_nrf54l15_cpuapp.overlay",
-        "examples/zephyr-dmic/zephyr/xiao_nrf54lm20a_nrf54lm20a_cpuapp.overlay"
-      ],
-      "githubUrl": "https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/zephyr-dmic/zephyr",
-      "summary": "Seeed-Studio/platform-seeedboards example under examples/zephyr-dmic/zephyr (esp-idf, zephyr)"
-    },
-    {
-      "id": "platform-seeedboards-examples-zephyr-epaper-2inch13-zephyr",
-      "repo": "Seeed-Studio/platform-seeedboards",
-      "branch": "main",
-      "title": "2inch13 / zephyr",
-      "entryDir": "examples/zephyr-epaper/2inch13/zephyr",
-      "root": "examples",
-      "products": [
-        "xiao",
-        "wio-terminal",
-        "seeeduino",
-        "reterminal-e1001",
-        "reterminal-e1002",
-        "reterminal-e1003",
-        "reterminal-e1004"
-      ],
-      "frameworks": [
-        "esp-idf",
-        "zephyr"
-      ],
-      "hasReadme": false,
-      "hasManifest": false,
-      "markerScore": 16,
-      "keyFiles": [
-        "examples/zephyr-epaper/2inch13/zephyr/CMakeLists.txt",
-        "examples/zephyr-epaper/2inch13/zephyr/prj.conf",
-        "examples/zephyr-epaper/2inch13/zephyr/app.overlay"
-      ],
-      "githubUrl": "https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/zephyr-epaper/2inch13/zephyr",
-      "summary": "Seeed-Studio/platform-seeedboards example under examples/zephyr-epaper/2inch13/zephyr (esp-idf, zephyr)"
-    },
-    {
-      "id": "platform-seeedboards-examples-zephyr-epaper-5inch83-zephyr",
-      "repo": "Seeed-Studio/platform-seeedboards",
-      "branch": "main",
-      "title": "5inch83 / zephyr",
-      "entryDir": "examples/zephyr-epaper/5inch83/zephyr",
-      "root": "examples",
-      "products": [
-        "xiao",
-        "wio-terminal",
-        "seeeduino",
-        "reterminal-e1001",
-        "reterminal-e1002",
-        "reterminal-e1003",
-        "reterminal-e1004"
-      ],
-      "frameworks": [
-        "esp-idf",
-        "zephyr"
-      ],
-      "hasReadme": false,
-      "hasManifest": false,
-      "markerScore": 16,
-      "keyFiles": [
-        "examples/zephyr-epaper/5inch83/zephyr/CMakeLists.txt",
-        "examples/zephyr-epaper/5inch83/zephyr/prj.conf",
-        "examples/zephyr-epaper/5inch83/zephyr/app.overlay"
-      ],
-      "githubUrl": "https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/zephyr-epaper/5inch83/zephyr",
-      "summary": "Seeed-Studio/platform-seeedboards example under examples/zephyr-epaper/5inch83/zephyr (esp-idf, zephyr)"
-    },
-    {
-      "id": "platform-seeedboards-examples-zephyr-epaper-7inch5-zephyr",
-      "repo": "Seeed-Studio/platform-seeedboards",
-      "branch": "main",
-      "title": "7inch5 / zephyr",
-      "entryDir": "examples/zephyr-epaper/7inch5/zephyr",
-      "root": "examples",
-      "products": [
-        "xiao",
-        "wio-terminal",
-        "seeeduino",
-        "reterminal-e1001",
-        "reterminal-e1002",
-        "reterminal-e1003",
-        "reterminal-e1004"
-      ],
-      "frameworks": [
-        "esp-idf",
-        "zephyr"
-      ],
-      "hasReadme": false,
-      "hasManifest": false,
-      "markerScore": 16,
-      "keyFiles": [
-        "examples/zephyr-epaper/7inch5/zephyr/CMakeLists.txt",
-        "examples/zephyr-epaper/7inch5/zephyr/prj.conf",
-        "examples/zephyr-epaper/7inch5/zephyr/app.overlay"
-      ],
-      "githubUrl": "https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/zephyr-epaper/7inch5/zephyr",
-      "summary": "Seeed-Studio/platform-seeedboards example under examples/zephyr-epaper/7inch5/zephyr (esp-idf, zephyr)"
-    },
-    {
-      "id": "platform-seeedboards-examples-zephyr-expansion-base-for-xiao-buzzer-zephyr",
-      "repo": "Seeed-Studio/platform-seeedboards",
-      "branch": "main",
-      "title": "buzzer / zephyr",
-      "entryDir": "examples/zephyr-expansion-base-for-xiao/buzzer/zephyr",
-      "root": "examples",
-      "products": [
-        "xiao",
-        "wio-terminal",
-        "seeeduino",
-        "reterminal-e1001",
-        "reterminal-e1002",
-        "reterminal-e1003",
-        "reterminal-e1004"
-      ],
-      "frameworks": [
-        "esp-idf",
-        "zephyr"
-      ],
-      "hasReadme": false,
-      "hasManifest": false,
-      "markerScore": 16,
-      "keyFiles": [
-        "examples/zephyr-expansion-base-for-xiao/buzzer/zephyr/CMakeLists.txt",
-        "examples/zephyr-expansion-base-for-xiao/buzzer/zephyr/prj.conf",
-        "examples/zephyr-expansion-base-for-xiao/buzzer/zephyr/xiao_nrf54l15_nrf54l15_cpuapp.overlay",
-        "examples/zephyr-expansion-base-for-xiao/buzzer/zephyr/xiao_nrf54lm20a_nrf54lm20a_cpuapp.overlay"
-      ],
-      "githubUrl": "https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/zephyr-expansion-base-for-xiao/buzzer/zephyr",
-      "summary": "Seeed-Studio/platform-seeedboards example under examples/zephyr-expansion-base-for-xiao/buzzer/zephyr (esp-idf, zephyr)"
-    },
-    {
-      "id": "platform-seeedboards-examples-zephyr-expansion-base-for-xiao-i2c-sht31-zephyr",
-      "repo": "Seeed-Studio/platform-seeedboards",
-      "branch": "main",
-      "title": "i2c-sht31 / zephyr",
-      "entryDir": "examples/zephyr-expansion-base-for-xiao/i2c-sht31/zephyr",
-      "root": "examples",
-      "products": [
-        "xiao",
-        "wio-terminal",
-        "seeeduino",
-        "reterminal-e1001",
-        "reterminal-e1002",
-        "reterminal-e1003",
-        "reterminal-e1004"
-      ],
-      "frameworks": [
-        "esp-idf",
-        "zephyr"
-      ],
-      "hasReadme": false,
-      "hasManifest": false,
-      "markerScore": 16,
-      "keyFiles": [
-        "examples/zephyr-expansion-base-for-xiao/i2c-sht31/zephyr/CMakeLists.txt",
-        "examples/zephyr-expansion-base-for-xiao/i2c-sht31/zephyr/prj.conf",
-        "examples/zephyr-expansion-base-for-xiao/i2c-sht31/zephyr/app.overlay"
-      ],
-      "githubUrl": "https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/zephyr-expansion-base-for-xiao/i2c-sht31/zephyr",
-      "summary": "Seeed-Studio/platform-seeedboards example under examples/zephyr-expansion-base-for-xiao/i2c-sht31/zephyr (esp-idf, zephyr)"
-    },
-    {
-      "id": "platform-seeedboards-examples-zephyr-expansion-base-for-xiao-oled-lvgl-zephyr",
-      "repo": "Seeed-Studio/platform-seeedboards",
-      "branch": "main",
-      "title": "oled-lvgl / zephyr",
-      "entryDir": "examples/zephyr-expansion-base-for-xiao/oled-lvgl/zephyr",
-      "root": "examples",
-      "products": [
-        "xiao",
-        "wio-terminal",
-        "seeeduino",
-        "reterminal-e1001",
-        "reterminal-e1002",
-        "reterminal-e1003",
-        "reterminal-e1004"
-      ],
-      "frameworks": [
-        "esp-idf",
-        "zephyr"
-      ],
-      "hasReadme": false,
-      "hasManifest": false,
-      "markerScore": 16,
-      "keyFiles": [
-        "examples/zephyr-expansion-base-for-xiao/oled-lvgl/zephyr/CMakeLists.txt",
-        "examples/zephyr-expansion-base-for-xiao/oled-lvgl/zephyr/prj.conf",
-        "examples/zephyr-expansion-base-for-xiao/oled-lvgl/zephyr/app.overlay"
-      ],
-      "githubUrl": "https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/zephyr-expansion-base-for-xiao/oled-lvgl/zephyr",
-      "summary": "Seeed-Studio/platform-seeedboards example under examples/zephyr-expansion-base-for-xiao/oled-lvgl/zephyr (esp-idf, zephyr)"
-    },
-    {
-      "id": "platform-seeedboards-examples-zephyr-expansion-base-for-xiao-oled-zephyr",
-      "repo": "Seeed-Studio/platform-seeedboards",
-      "branch": "main",
-      "title": "oled / zephyr",
-      "entryDir": "examples/zephyr-expansion-base-for-xiao/oled/zephyr",
-      "root": "examples",
-      "products": [
-        "xiao",
-        "wio-terminal",
-        "seeeduino",
-        "reterminal-e1001",
-        "reterminal-e1002",
-        "reterminal-e1003",
-        "reterminal-e1004"
-      ],
-      "frameworks": [
-        "esp-idf",
-        "zephyr"
-      ],
-      "hasReadme": false,
-      "hasManifest": false,
-      "markerScore": 16,
-      "keyFiles": [
-        "examples/zephyr-expansion-base-for-xiao/oled/zephyr/CMakeLists.txt",
-        "examples/zephyr-expansion-base-for-xiao/oled/zephyr/prj.conf",
-        "examples/zephyr-expansion-base-for-xiao/oled/zephyr/app.overlay"
-      ],
-      "githubUrl": "https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/zephyr-expansion-base-for-xiao/oled/zephyr",
-      "summary": "Seeed-Studio/platform-seeedboards example under examples/zephyr-expansion-base-for-xiao/oled/zephyr (esp-idf, zephyr)"
-    },
-    {
-      "id": "platform-seeedboards-examples-zephyr-expansion-base-for-xiao-rtc-zephyr",
-      "repo": "Seeed-Studio/platform-seeedboards",
-      "branch": "main",
-      "title": "rtc / zephyr",
-      "entryDir": "examples/zephyr-expansion-base-for-xiao/rtc/zephyr",
-      "root": "examples",
-      "products": [
-        "xiao",
-        "wio-terminal",
-        "seeeduino",
-        "reterminal-e1001",
-        "reterminal-e1002",
-        "reterminal-e1003",
-        "reterminal-e1004"
-      ],
-      "frameworks": [
-        "esp-idf",
-        "zephyr"
-      ],
-      "hasReadme": false,
-      "hasManifest": false,
-      "markerScore": 16,
-      "keyFiles": [
-        "examples/zephyr-expansion-base-for-xiao/rtc/zephyr/CMakeLists.txt",
-        "examples/zephyr-expansion-base-for-xiao/rtc/zephyr/prj.conf",
-        "examples/zephyr-expansion-base-for-xiao/rtc/zephyr/app.overlay",
-        "examples/zephyr-expansion-base-for-xiao/rtc/zephyr/xiao_nrf54lm20a_nrf54lm20a_cpuapp.overlay"
-      ],
-      "githubUrl": "https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/zephyr-expansion-base-for-xiao/rtc/zephyr",
-      "summary": "Seeed-Studio/platform-seeedboards example under examples/zephyr-expansion-base-for-xiao/rtc/zephyr (esp-idf, zephyr)"
-    },
-    {
-      "id": "platform-seeedboards-examples-zephyr-expansion-base-for-xiao-sd-card-zephyr",
-      "repo": "Seeed-Studio/platform-seeedboards",
-      "branch": "main",
-      "title": "sd_card / zephyr",
-      "entryDir": "examples/zephyr-expansion-base-for-xiao/sd_card/zephyr",
-      "root": "examples",
-      "products": [
-        "xiao",
-        "wio-terminal",
-        "seeeduino",
-        "reterminal-e1001",
-        "reterminal-e1002",
-        "reterminal-e1003",
-        "reterminal-e1004"
-      ],
-      "frameworks": [
-        "esp-idf",
-        "zephyr"
-      ],
-      "hasReadme": false,
-      "hasManifest": false,
-      "markerScore": 16,
-      "keyFiles": [
-        "examples/zephyr-expansion-base-for-xiao/sd_card/zephyr/CMakeLists.txt",
-        "examples/zephyr-expansion-base-for-xiao/sd_card/zephyr/prj.conf",
-        "examples/zephyr-expansion-base-for-xiao/sd_card/zephyr/app.overlay"
-      ],
-      "githubUrl": "https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/zephyr-expansion-base-for-xiao/sd_card/zephyr",
-      "summary": "Seeed-Studio/platform-seeedboards example under examples/zephyr-expansion-base-for-xiao/sd_card/zephyr (esp-idf, zephyr)"
-    },
-    {
-      "id": "platform-seeedboards-examples-zephyr-gpio-zephyr",
-      "repo": "Seeed-Studio/platform-seeedboards",
-      "branch": "main",
-      "title": "zephyr-gpio / zephyr",
-      "entryDir": "examples/zephyr-gpio/zephyr",
-      "root": "examples",
-      "products": [
-        "xiao",
-        "wio-terminal",
-        "seeeduino",
-        "reterminal-e1001",
-        "reterminal-e1002",
-        "reterminal-e1003",
-        "reterminal-e1004"
-      ],
-      "frameworks": [
-        "esp-idf",
-        "zephyr"
-      ],
-      "hasReadme": false,
-      "hasManifest": false,
-      "markerScore": 16,
-      "keyFiles": [
-        "examples/zephyr-gpio/zephyr/CMakeLists.txt",
-        "examples/zephyr-gpio/zephyr/prj.conf",
-        "examples/zephyr-gpio/zephyr/app.overlay"
-      ],
-      "githubUrl": "https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/zephyr-gpio/zephyr",
-      "summary": "Seeed-Studio/platform-seeedboards example under examples/zephyr-gpio/zephyr (esp-idf, zephyr)"
-    },
-    {
-      "id": "platform-seeedboards-examples-zephyr-gps-zephyr",
-      "repo": "Seeed-Studio/platform-seeedboards",
-      "branch": "main",
-      "title": "zephyr-gps / zephyr",
-      "entryDir": "examples/zephyr-gps/zephyr",
-      "root": "examples",
-      "products": [
-        "xiao",
-        "wio-terminal",
-        "seeeduino",
-        "reterminal-e1001",
-        "reterminal-e1002",
-        "reterminal-e1003",
-        "reterminal-e1004"
-      ],
-      "frameworks": [
-        "esp-idf",
-        "zephyr"
-      ],
-      "hasReadme": false,
-      "hasManifest": false,
-      "markerScore": 16,
-      "keyFiles": [
-        "examples/zephyr-gps/zephyr/CMakeLists.txt",
-        "examples/zephyr-gps/zephyr/prj.conf",
-        "examples/zephyr-gps/zephyr/app.overlay"
-      ],
-      "githubUrl": "https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/zephyr-gps/zephyr",
-      "summary": "Seeed-Studio/platform-seeedboards example under examples/zephyr-gps/zephyr (esp-idf, zephyr)"
-    },
-    {
-      "id": "platform-seeedboards-examples-zephyr-imu-zephyr",
-      "repo": "Seeed-Studio/platform-seeedboards",
-      "branch": "main",
-      "title": "zephyr-imu / zephyr",
-      "entryDir": "examples/zephyr-imu/zephyr",
-      "root": "examples",
-      "products": [
-        "xiao",
-        "wio-terminal",
-        "seeeduino",
-        "reterminal-e1001",
-        "reterminal-e1002",
-        "reterminal-e1003",
-        "reterminal-e1004"
-      ],
-      "frameworks": [
-        "esp-idf",
-        "zephyr"
-      ],
-      "hasReadme": false,
-      "hasManifest": false,
-      "markerScore": 16,
-      "keyFiles": [
-        "examples/zephyr-imu/zephyr/CMakeLists.txt",
-        "examples/zephyr-imu/zephyr/prj.conf"
-      ],
-      "githubUrl": "https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/zephyr-imu/zephyr",
-      "summary": "Seeed-Studio/platform-seeedboards example under examples/zephyr-imu/zephyr (esp-idf, zephyr)"
-    },
-    {
-      "id": "platform-seeedboards-examples-zephyr-lowpower-zephyr",
-      "repo": "Seeed-Studio/platform-seeedboards",
-      "branch": "main",
-      "title": "zephyr-lowpower / zephyr",
-      "entryDir": "examples/zephyr-lowpower/zephyr",
-      "root": "examples",
-      "products": [
-        "xiao",
-        "wio-terminal",
-        "seeeduino",
-        "reterminal-e1001",
-        "reterminal-e1002",
-        "reterminal-e1003",
-        "reterminal-e1004"
-      ],
-      "frameworks": [
-        "esp-idf",
-        "zephyr"
-      ],
-      "hasReadme": false,
-      "hasManifest": false,
-      "markerScore": 16,
-      "keyFiles": [
-        "examples/zephyr-lowpower/zephyr/CMakeLists.txt",
-        "examples/zephyr-lowpower/zephyr/prj.conf"
-      ],
-      "githubUrl": "https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/zephyr-lowpower/zephyr",
-      "summary": "Seeed-Studio/platform-seeedboards example under examples/zephyr-lowpower/zephyr (esp-idf, zephyr)"
-    },
-    {
-      "id": "platform-seeedboards-examples-zephyr-npm1300-register-read-zephyr",
-      "repo": "Seeed-Studio/platform-seeedboards",
-      "branch": "main",
-      "title": "zephyr-npm1300-register-read / zephyr",
-      "entryDir": "examples/zephyr-npm1300-register-read/zephyr",
-      "root": "examples",
-      "products": [
-        "xiao",
-        "wio-terminal",
-        "seeeduino",
-        "reterminal-e1001",
-        "reterminal-e1002",
-        "reterminal-e1003",
-        "reterminal-e1004"
-      ],
-      "frameworks": [
-        "esp-idf",
-        "zephyr"
-      ],
-      "hasReadme": false,
-      "hasManifest": false,
-      "markerScore": 16,
-      "keyFiles": [
-        "examples/zephyr-npm1300-register-read/zephyr/CMakeLists.txt",
-        "examples/zephyr-npm1300-register-read/zephyr/prj.conf"
-      ],
-      "githubUrl": "https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/zephyr-npm1300-register-read/zephyr",
-      "summary": "Seeed-Studio/platform-seeedboards example under examples/zephyr-npm1300-register-read/zephyr (esp-idf, zephyr)"
-    },
-    {
-      "id": "platform-seeedboards-examples-zephyr-pwm-zephyr",
-      "repo": "Seeed-Studio/platform-seeedboards",
-      "branch": "main",
-      "title": "zephyr-pwm / zephyr",
-      "entryDir": "examples/zephyr-pwm/zephyr",
-      "root": "examples",
-      "products": [
-        "xiao",
-        "wio-terminal",
-        "seeeduino",
-        "reterminal-e1001",
-        "reterminal-e1002",
-        "reterminal-e1003",
-        "reterminal-e1004"
-      ],
-      "frameworks": [
-        "esp-idf",
-        "zephyr"
-      ],
-      "hasReadme": false,
-      "hasManifest": false,
-      "markerScore": 16,
-      "keyFiles": [
-        "examples/zephyr-pwm/zephyr/CMakeLists.txt",
-        "examples/zephyr-pwm/zephyr/prj.conf",
-        "examples/zephyr-pwm/zephyr/xiao_nrf54l15_nrf54l15_cpuapp.overlay",
-        "examples/zephyr-pwm/zephyr/xiao_nrf54lm20a_nrf54lm20a_cpuapp.overlay"
-      ],
-      "githubUrl": "https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/zephyr-pwm/zephyr",
-      "summary": "Seeed-Studio/platform-seeedboards example under examples/zephyr-pwm/zephyr (esp-idf, zephyr)"
-    },
-    {
-      "id": "platform-seeedboards-examples-zephyr-rfsw-zephyr",
-      "repo": "Seeed-Studio/platform-seeedboards",
-      "branch": "main",
-      "title": "zephyr-rfsw / zephyr",
-      "entryDir": "examples/zephyr-rfsw/zephyr",
-      "root": "examples",
-      "products": [
-        "xiao",
-        "wio-terminal",
-        "seeeduino",
-        "reterminal-e1001",
-        "reterminal-e1002",
-        "reterminal-e1003",
-        "reterminal-e1004"
-      ],
-      "frameworks": [
-        "esp-idf",
-        "zephyr"
-      ],
-      "hasReadme": false,
-      "hasManifest": false,
-      "markerScore": 16,
-      "keyFiles": [
-        "examples/zephyr-rfsw/zephyr/CMakeLists.txt",
-        "examples/zephyr-rfsw/zephyr/prj.conf",
-        "examples/zephyr-rfsw/zephyr/Kconfig"
-      ],
-      "githubUrl": "https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/zephyr-rfsw/zephyr",
-      "summary": "Seeed-Studio/platform-seeedboards example under examples/zephyr-rfsw/zephyr (esp-idf, zephyr)"
-    },
-    {
-      "id": "platform-seeedboards-examples-zephyr-tapwake-zephyr",
-      "repo": "Seeed-Studio/platform-seeedboards",
-      "branch": "main",
-      "title": "zephyr-tapwake / zephyr",
-      "entryDir": "examples/zephyr-tapwake/zephyr",
-      "root": "examples",
-      "products": [
-        "xiao",
-        "wio-terminal",
-        "seeeduino",
-        "reterminal-e1001",
-        "reterminal-e1002",
-        "reterminal-e1003",
-        "reterminal-e1004"
-      ],
-      "frameworks": [
-        "esp-idf",
-        "zephyr"
-      ],
-      "hasReadme": false,
-      "hasManifest": false,
-      "markerScore": 16,
-      "keyFiles": [
-        "examples/zephyr-tapwake/zephyr/CMakeLists.txt",
-        "examples/zephyr-tapwake/zephyr/prj.conf"
-      ],
-      "githubUrl": "https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/zephyr-tapwake/zephyr",
-      "summary": "Seeed-Studio/platform-seeedboards example under examples/zephyr-tapwake/zephyr (esp-idf, zephyr)"
-    },
-    {
-      "id": "platform-seeedboards-examples-zephyr-uart-zephyr",
-      "repo": "Seeed-Studio/platform-seeedboards",
-      "branch": "main",
-      "title": "zephyr-uart / zephyr",
-      "entryDir": "examples/zephyr-uart/zephyr",
-      "root": "examples",
-      "products": [
-        "xiao",
-        "wio-terminal",
-        "seeeduino",
-        "reterminal-e1001",
-        "reterminal-e1002",
-        "reterminal-e1003",
-        "reterminal-e1004"
-      ],
-      "frameworks": [
-        "esp-idf",
-        "zephyr"
-      ],
-      "hasReadme": false,
-      "hasManifest": false,
-      "markerScore": 16,
-      "keyFiles": [
-        "examples/zephyr-uart/zephyr/CMakeLists.txt",
-        "examples/zephyr-uart/zephyr/prj.conf"
-      ],
-      "githubUrl": "https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/zephyr-uart/zephyr",
-      "summary": "Seeed-Studio/platform-seeedboards example under examples/zephyr-uart/zephyr (esp-idf, zephyr)"
-    },
-    {
-      "id": "platform-seeedboards-examples-zephyr-xiao-round-display-watchface-zephyr",
-      "repo": "Seeed-Studio/platform-seeedboards",
-      "branch": "main",
-      "title": "watchface / zephyr",
-      "entryDir": "examples/zephyr-xiao-round-display/watchface/zephyr",
-      "root": "examples",
-      "products": [
-        "xiao",
-        "wio-terminal",
-        "seeeduino",
-        "reterminal-e1001",
-        "reterminal-e1002",
-        "reterminal-e1003",
-        "reterminal-e1004"
-      ],
-      "frameworks": [
-        "esp-idf",
-        "zephyr"
-      ],
-      "hasReadme": false,
-      "hasManifest": false,
-      "markerScore": 16,
-      "keyFiles": [
-        "examples/zephyr-xiao-round-display/watchface/zephyr/CMakeLists.txt",
-        "examples/zephyr-xiao-round-display/watchface/zephyr/prj.conf",
-        "examples/zephyr-xiao-round-display/watchface/zephyr/app.overlay"
-      ],
-      "githubUrl": "https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/zephyr-xiao-round-display/watchface/zephyr",
-      "summary": "Seeed-Studio/platform-seeedboards example under examples/zephyr-xiao-round-display/watchface/zephyr (esp-idf, zephyr)"
     },
     {
       "id": "seeed-gfx2-examples-graphics-features-gui-widgets",
