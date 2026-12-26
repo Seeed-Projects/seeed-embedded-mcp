@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-25T08:31:31.237Z",
+  "generatedAt": "2026-12-26T08:05:54.651Z",
   "stats": {
     "wikiDocs": 809,
     "wikiGuardrails": 12,
@@ -8489,7 +8489,7 @@
       "description": "Seeed Boards: development platform for PlatformIO",
       "topics": [],
       "stars": 45,
-      "updatedAt": "2026-12-25T07:38:58Z",
+      "updatedAt": "2026-12-25T11:39:56Z",
       "url": "https://github.com/Seeed-Studio/platform-seeedboards",
       "products": [
         "xiao",
@@ -8551,7 +8551,7 @@
         "xiao"
       ],
       "stars": 27,
-      "updatedAt": "2026-12-25T00:38:25Z",
+      "updatedAt": "2026-12-26T00:38:00Z",
       "url": "https://github.com/Seeed-Studio/Seeed_GFX2",
       "products": [
         "reterminal-e1001",
