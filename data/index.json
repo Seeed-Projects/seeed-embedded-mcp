@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-27T08:07:27.294Z",
+  "generatedAt": "2026-12-28T09:17:48.830Z",
   "stats": {
-    "wikiDocs": 809,
+    "wikiDocs": 812,
     "wikiGuardrails": 12,
     "reposIndexed": 13,
     "reposFailed": 0,
@@ -19,10 +19,10 @@
       "llms-mcu-sensors.txt"
     ],
     "sourcesUsed": {
-      "llms-xiao.txt": "cached-fallback",
-      "llms-grove.txt": "cached-fallback",
-      "llms-displays.txt": "cached-fallback",
-      "llms-mcu-sensors.txt": "cached-fallback"
+      "llms-xiao.txt": "remote",
+      "llms-grove.txt": "remote",
+      "llms-displays.txt": "remote",
+      "llms-mcu-sensors.txt": "remote"
     },
     "guardrails": {
       "xiao": [
@@ -1646,6 +1646,26 @@
         "title": "ESPHome on XIAO(ESP32-S3) W5500 Ethernet Adapter for Home Assistant",
         "mdUrl": "https://wiki.seeedstudio.com/esphome_xiao_w5500_ethernet_adapter.md",
         "summary": "ESPHome on XIAO W5500 for Home Assistant"
+      },
+      {
+        "id": "xiao:xiao_console_for_can_getting_started",
+        "productLine": "xiao",
+        "indexFile": "llms-xiao.txt",
+        "section": "XIAO Gadgets",
+        "subsection": "",
+        "title": "Getting Started with XIAO Console for CAN",
+        "mdUrl": "https://wiki.seeedstudio.com/xiao_console_for_can_getting_started.md",
+        "summary": "2.8-inch IPS LCD, 240 × 320 pixels, RGB565, ST7789V controller, SPI"
+      },
+      {
+        "id": "xiao:xiao_console_for_can_hardware_experiments",
+        "productLine": "xiao",
+        "indexFile": "llms-xiao.txt",
+        "section": "XIAO Gadgets",
+        "subsection": "",
+        "title": "Hardware Experiments (XIAO Gadgets)",
+        "mdUrl": "https://wiki.seeedstudio.com/xiao_console_for_can_hardware_experiments.md",
+        "summary": "Hardware experiments for the XIAO Console for CAN"
       },
       {
         "id": "xiao:xiao_robot_kit_getting_started",
@@ -5838,6 +5858,16 @@
         "summary": "End-to-end ESPHome / Home Assistant cookbook for the XIAO 7.5\" ePaper Panel - flashing the firmware, integrating with Home Assistant, and building dashboards in YAML."
       },
       {
+        "id": "displays:7inch09_epaper_kit_with_esp_idf",
+        "productLine": "displays",
+        "indexFile": "llms-displays.txt",
+        "section": "ePaper Displays, Driver Boards & DIY Kits",
+        "subsection": "",
+        "title": "ESP-IDF Cookbook (7.09\" Color ePaper DIY Kit)",
+        "mdUrl": "https://wiki.seeedstudio.com/7inch09_epaper_kit_with_esp_idf.md",
+        "summary": "Native ESP-IDF cookbook for the 7.09\" High-Resolution Color ePaper DIY Kit — drive the GDEB0709E01 Spectra 6 panel directly from the ESP32-S3 (XIAO ESP32-S3 Plus on EE02) with..."
+      },
+      {
         "id": "displays:reterminal_d10xx_main_page",
         "productLine": "displays",
         "indexFile": "llms-displays.txt",
@@ -8304,8 +8334,8 @@
         "seeeduino-xiao",
         "wifi"
       ],
-      "stars": 202,
-      "updatedAt": "2026-12-09T09:08:49Z",
+      "stars": 203,
+      "updatedAt": "2026-12-28T08:03:44Z",
       "url": "https://github.com/Seeed-Projects/Seeed-Homeassistant-Discovery",
       "products": [
         "xiao",
@@ -8343,7 +8373,7 @@
       "description": "Find the MicroPython firmware, drivers, and examples for the Seeed  XIAO development boards.",
       "topics": [],
       "stars": 11,
-      "updatedAt": "2026-12-01T09:09:00Z",
+      "updatedAt": "2026-12-28T08:40:18Z",
       "url": "https://github.com/Seeed-Studio/micropython-seeed-boards",
       "products": [
         "xiao",
@@ -8452,7 +8482,7 @@
       "description": "The Seeed Studio XIAO Series is a collection of thumb-sized, powerful microcontroller units (MCUs) tailor-made for space-conscious projects requiring high performance and wireless connectivity.",
       "topics": [],
       "stars": 106,
-      "updatedAt": "2026-12-27T02:42:23Z",
+      "updatedAt": "2026-12-28T08:56:14Z",
       "url": "https://github.com/Seeed-Studio/OSHW-XIAO-Series",
       "products": [
         "xiao"
@@ -8466,7 +8496,7 @@
       "exampleRoots": [
         "projects"
       ],
-      "blobCount": 711,
+      "blobCount": 716,
       "treeTruncated": false,
       "readmePath": "README.md",
       "readmeExcerpt": "# [Seeed Studio XIAO Series](https://www.seeedstudio.com/xiao-series-page?utm_source=github&utm_medium=seeed&utm_campaign=xiaoseries)\n\n## Product Family Overview\n<p align=\"center\" width=\"100%\"><a href=\"https://github.com/Seeed-Studio/OSHW-XIAO-Series/blob/main/document/Seeed_Studio_XIAO_Slides.pdf\">\n<img src=\"/image/slides.png\" alt=\"alt text\" width=\"1000\">\n</a>\n</p>\n\n\nThe Seeed Studio XIAO Series is a collection of thumb-sized, powerful microcontroller units (MCUs) tailor-made for space-conscious projects requiring high performance and wireless connectivity. Embodying the essence of popular hardware platforms such as ESP32, Raspberry Pi, Nordic and SAMD21, the Arduino-compatible XIAO series is the perfect toolset for you to embrace tiny machine learning (TinyML) on the Edge. The whole XIAO Series features compact design with all SMD components placed on the same side of the board, so designers can easily integrate XIAO into their boards for rapid mass production.\n\nThis repository is the official GitHub Project Hub for the XIAO Series, serving as an aggregated entry point for selection guidance, technical documentation, internal reference projects, and community-driven DIY works.\n\n### Browse the Project Hub\n\nThe [Project Hub](docs/index.html) displays projects as compact image cards with two-line description previews, board tags, like counts, and links to their original sources. The layout shows five columns on wide screens, four on standard desktop widths, and progressively fewer columns on smaller screens. Select an image or **Details** to open the full description, uncropped image, and like control; press **Escape** to close it.\n\nSearch Chinese or English names, descriptions, boards, categories, authors, and sources. Space-separated terms match together, board punctuation and capitalization are normalized (`esp32c6` matches `ESP32-C6`), and English words of at least five letters support one-letter spelling tolerance. Exact results appear before approximate matches. Category and additional board, date, and source filters apply together with the search. The default **Newest** view includes all dates, placing projects with a configured image or an automatically derived YouTube thumbnail first, then sorting each group by year and month from newest to oldest. **Most liked** orders projects by their public like total, followed by image availability and release date. Search results preserve match quality before applying the selected ordering. Equal dates retain\n... [truncated]",
@@ -8551,7 +8581,7 @@
         "xiao"
       ],
       "stars": 27,
-      "updatedAt": "2026-12-27T00:40:09Z",
+      "updatedAt": "2026-12-28T00:41:41Z",
       "url": "https://github.com/Seeed-Studio/Seeed_GFX2",
       "products": [
         "reterminal-e1001",
