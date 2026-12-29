@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-28T09:17:48.830Z",
+  "generatedAt": "2026-12-29T09:02:10.052Z",
   "stats": {
     "wikiDocs": 812,
     "wikiGuardrails": 12,
@@ -8373,7 +8373,7 @@
       "description": "Find the MicroPython firmware, drivers, and examples for the Seeed  XIAO development boards.",
       "topics": [],
       "stars": 11,
-      "updatedAt": "2026-12-28T08:40:18Z",
+      "updatedAt": "2026-12-29T03:24:00Z",
       "url": "https://github.com/Seeed-Studio/micropython-seeed-boards",
       "products": [
         "xiao",
@@ -8481,8 +8481,8 @@
       "role": "oshw-collection",
       "description": "The Seeed Studio XIAO Series is a collection of thumb-sized, powerful microcontroller units (MCUs) tailor-made for space-conscious projects requiring high performance and wireless connectivity.",
       "topics": [],
-      "stars": 106,
-      "updatedAt": "2026-12-28T08:56:14Z",
+      "stars": 107,
+      "updatedAt": "2026-12-29T08:28:02Z",
       "url": "https://github.com/Seeed-Studio/OSHW-XIAO-Series",
       "products": [
         "xiao"
@@ -8519,7 +8519,7 @@
       "description": "Seeed Boards: development platform for PlatformIO",
       "topics": [],
       "stars": 46,
-      "updatedAt": "2026-12-25T11:39:56Z",
+      "updatedAt": "2026-12-29T03:12:15Z",
       "url": "https://github.com/Seeed-Studio/platform-seeedboards",
       "products": [
         "xiao",
@@ -8581,7 +8581,7 @@
         "xiao"
       ],
       "stars": 27,
-      "updatedAt": "2026-12-28T00:41:41Z",
+      "updatedAt": "2026-12-29T00:46:33Z",
       "url": "https://github.com/Seeed-Studio/Seeed_GFX2",
       "products": [
         "reterminal-e1001",
