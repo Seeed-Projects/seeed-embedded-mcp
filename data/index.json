@@ -1,9 +1,9 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-30T06:32:17.174Z",
+  "generatedAt": "2026-12-30T08:56:52.837Z",
   "stats": {
     "wikiDocs": 812,
-    "wikiGuardrails": 12,
+    "wikiGuardrails": 19,
     "reposIndexed": 13,
     "reposFailed": 0,
     "discoveredRepos": 0,
@@ -38,7 +38,14 @@
       "displays": [
         "reTerminal E Series (`E1001`-`E1004`, `ESP32-S3`): compile with OPI PSRAM enabled; use `Seeed_GxEPD2` or `Seeed_GFX` (with matching `driver.h` board ID `520`=`E1001`, `521`=`E1002`, `522`=`E1003`, `523`=`E1004`) instead of upstream `GxEPD2`. The onboard CH340 UART uses `Serial1` (`RX=GPIO44`, `TX=GPIO43`, `115200` baud). Spectra 6 color models (`E1002`, `E1004`) require full-screen refresh, and `E1004` has no microphone.",
         "reTerminal D Series (`D1001`, `ESP32-P4` + `ESP32-C6`): `ESP32-P4` relies on `ESP32-C6` over SDIO for Wi-Fi 6 / BLE. Always run `idf.py set-target esp32p4 && idf.py build` inside a specific example subdirectory rather than the repository root.",
-        "SenseCAP Indicator (`ESP32-S3` + `RP2040` Dual-MCU): `ESP32-S3` drives the 4-inch `480x480` RGB touch display, Wi-Fi/BLE, and optional `SX1262` LoRa; `RP2040` manages the built-in `SCD41` CO2 / `SGP40` tVOC sensors, passive buzzer (`GPIO19`), microSD slot, and rear Grove `I2C`/`ADC` ports over the internal UART bridge."
+        "SenseCAP Indicator (`ESP32-S3` + `RP2040` Dual-MCU): `ESP32-S3` drives the 4-inch `480x480` RGB touch display, Wi-Fi/BLE, and optional `SX1262` LoRa; `RP2040` manages the built-in `SCD41` CO2 / `SGP40` tVOC sensors, passive buzzer (`GPIO19`), microSD slot, and rear Grove `I2C`/`ADC` ports over the internal UART bridge.",
+        "[Getting Started with EE04](https://wiki.seeedstudio.com/epaper_ee04.md): Logic level and panel power: The XIAO ESP32-S3 Plus GPIOs are 3.3 V logic. The panel 3.3 V rail is switched by PWR_EN (GPIO43, active high, 100K pull-down). Seeed_GFX2 drives GPIO43 high in display.begin(); raw-SPI sketches must set...",
+        "[Getting Started with EE04](https://wiki.seeedstudio.com/epaper_ee04.md): Required Arduino board option: select Tools > Board > XIAO ESP32S3 Plus and Tools > PSRAM > OPI PSRAM (FQBN option PSRAM=opi). Building without OPI PSRAM gives a blank display.",
+        "[Getting Started with EE04](https://wiki.seeedstudio.com/epaper_ee04.md): User buttons: KEY0 = GPIO2, KEY1 = GPIO3, KEY2 = GPIO5. All are active low with an external 10K pull-up and a 100 nF debounce capacitor; configure them as INPUT_PULLUP and queue presses while the panel refreshes.",
+        "[Getting Started with EE04](https://wiki.seeedstudio.com/epaper_ee04.md): Battery ADC: read A0 (GPIO1) only while ADC_EN (A5 / GPIO6) is HIGH; GPIO6 drives a TPS22916 load switch into a 10K/10K divider (ratio 2.0). On the 12-bit ADC use (adcValue / 4095.0) 3.3 2.0.",
+        "[Getting Started with EE04](https://wiki.seeedstudio.com/epaper_ee04.md): Jumper cap: place the jumper on the side matching the panel connector (24-pin or 50-pin). A wrong jumper setting can give a blank display or damage the panel.",
+        "[Getting Started with EE04](https://wiki.seeedstudio.com/epaper_ee04.md): Reserved onboard SPI1 bus: the onboard SPI flash U5 (ZB25VQ32DSJG) and font chip U6 (GT30L32S4W) share the SPI1 bus on GPIO11 (SPI1_CLK), GPIO12 (SPI1_MISO), GPIO13 (SPI1_MOSI), GPIO39 (SPI1_CS0, font chip) and GPIO40 (SPI1_CS1, flash)....",
+        "[Getting Started with EE04](https://wiki.seeedstudio.com/epaper_ee04.md): Color refresh time: a 7.3-inch Spectra 6 panel takes about 30–40 s per refresh (measured about 36.5 s). This is normal and not a hang."
       ],
       "mcu-sensors": [
         "Wio Terminal (`ATSAMD51P19` + `RTL8720DN`): all 40-pin header and Grove GPIOs use 3.3 V logic; wireless features require updated `RTL8720DN` co-processor firmware and are supported in Arduino.",
@@ -8373,7 +8380,7 @@
       "description": "Find the MicroPython firmware, drivers, and examples for the Seeed  XIAO development boards.",
       "topics": [],
       "stars": 11,
-      "updatedAt": "2026-12-30T03:38:12Z",
+      "updatedAt": "2026-12-30T08:14:47Z",
       "url": "https://github.com/Seeed-Studio/micropython-seeed-boards",
       "products": [
         "xiao",
@@ -8482,7 +8489,7 @@
       "description": "The Seeed Studio XIAO Series is a collection of thumb-sized, powerful microcontroller units (MCUs) tailor-made for space-conscious projects requiring high performance and wireless connectivity.",
       "topics": [],
       "stars": 107,
-      "updatedAt": "2026-12-29T08:28:02Z",
+      "updatedAt": "2026-12-30T08:31:15Z",
       "url": "https://github.com/Seeed-Studio/OSHW-XIAO-Series",
       "products": [
         "xiao"
@@ -8496,7 +8503,7 @@
       "exampleRoots": [
         "projects"
       ],
-      "blobCount": 716,
+      "blobCount": 717,
       "treeTruncated": false,
       "readmePath": "README.md",
       "readmeExcerpt": "# [Seeed Studio XIAO Series](https://www.seeedstudio.com/xiao-series-page?utm_source=github&utm_medium=seeed&utm_campaign=xiaoseries)\n\n## Product Family Overview\n<p align=\"center\" width=\"100%\"><a href=\"https://github.com/Seeed-Studio/OSHW-XIAO-Series/blob/main/document/Seeed_Studio_XIAO_Slides.pdf\">\n<img src=\"/image/slides.png\" alt=\"alt text\" width=\"1000\">\n</a>\n</p>\n\n\nThe Seeed Studio XIAO Series is a collection of thumb-sized, powerful microcontroller units (MCUs) tailor-made for space-conscious projects requiring high performance and wireless connectivity. Embodying the essence of popular hardware platforms such as ESP32, Raspberry Pi, Nordic and SAMD21, the Arduino-compatible XIAO series is the perfect toolset for you to embrace tiny machine learning (TinyML) on the Edge. The whole XIAO Series features compact design with all SMD components placed on the same side of the board, so designers can easily integrate XIAO into their boards for rapid mass production.\n\nThis repository is the official GitHub Project Hub for the XIAO Series, serving as an aggregated entry point for selection guidance, technical documentation, internal reference projects, and community-driven DIY works.\n\n### Browse the Project Hub\n\nThe [Project Hub](docs/index.html) displays projects as compact image cards with two-line description previews, board tags, like counts, and links to their original sources. The layout shows five columns on wide screens, four on standard desktop widths, and progressively fewer columns on smaller screens. Select an image or **Details** to open the full description, uncropped image, and like control; press **Escape** to close it.\n\nSearch Chinese or English names, descriptions, boards, categories, authors, and sources. Space-separated terms match together, board punctuation and capitalization are normalized (`esp32c6` matches `ESP32-C6`), and English words of at least five letters support one-letter spelling tolerance. Exact results appear before approximate matches. Category and additional board, date, and source filters apply together with the search. The default **Newest** view includes all dates, placing projects with a configured image or an automatically derived YouTube thumbnail first, then sorting each group by year and month from newest to oldest. **Most liked** orders projects by their public like total, followed by image availability and release date. Search results preserve match quality before applying the selected ordering. Equal dates retain\n... [truncated]",
