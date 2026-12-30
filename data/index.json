@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-29T09:02:10.052Z",
+  "generatedAt": "2026-12-30T06:32:17.174Z",
   "stats": {
     "wikiDocs": 812,
     "wikiGuardrails": 12,
@@ -8373,7 +8373,7 @@
       "description": "Find the MicroPython firmware, drivers, and examples for the Seeed  XIAO development boards.",
       "topics": [],
       "stars": 11,
-      "updatedAt": "2026-12-29T03:24:00Z",
+      "updatedAt": "2026-12-30T03:38:12Z",
       "url": "https://github.com/Seeed-Studio/micropython-seeed-boards",
       "products": [
         "xiao",
@@ -8410,7 +8410,7 @@
       "role": "oshw-firmware",
       "description": "SenseCAP Watcher: Intelligent ESP32S3-based device with Himax WiseEye2 AI, capable of seeing, hearing, and interacting using advanced AI and the LLM-enabled SenseCraft suite. Perfect for environment-aware applications in automation and security.",
       "topics": [],
-      "stars": 277,
+      "stars": 278,
       "updatedAt": "2025-01-08T08:43:57Z",
       "url": "https://github.com/Seeed-Studio/OSHW-SenseCAP-Watcher",
       "products": [
@@ -8581,7 +8581,7 @@
         "xiao"
       ],
       "stars": 27,
-      "updatedAt": "2026-12-29T00:46:33Z",
+      "updatedAt": "2026-12-30T00:38:49Z",
       "url": "https://github.com/Seeed-Studio/Seeed_GFX2",
       "products": [
         "reterminal-e1001",
