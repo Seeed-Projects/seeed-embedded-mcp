@@ -30,7 +30,33 @@ const ALLOWED_KEYS = new Set([
   'guardrails',
   'keyFiles',
   'tags',
+  'debug',
 ]);
+const ALLOWED_DEBUG_KEYS = new Set([
+  'serialBaud',
+  'readyPattern',
+  'bootTimeoutSec',
+  'uartRole',
+  'enterBootloader',
+  'preflightChecks',
+  'simCommand',
+]);
+const ALLOWED_UART_ROLES = new Set([
+  'usb-cdc',
+  'ch340-serial1',
+  'uart0',
+  'debug-mate',
+  'swd-rtt',
+  'other',
+]);
+const ALLOWED_PREFLIGHT_TYPES = new Set([
+  'require_flag',
+  'forbid_include',
+  'require_include',
+  'forbid_pattern',
+  'require_pattern',
+]);
+const ALLOWED_PREFLIGHT_KEYS = new Set(['type', 'value', 'reason']);
 const REQUIRED_KEYS = ['schemaVersion', 'id', 'title', 'summary', 'products', 'frameworks'];
 
 function isNonEmptyString(value) {
@@ -157,6 +183,80 @@ export function validateManifestObject(manifest) {
       errors.push('tags must be an array of non-empty strings');
     } else if (!hasUniqueItems(manifest.tags)) {
       errors.push('tags entries must be unique');
+    }
+  }
+
+  if ('debug' in manifest) {
+    const dbg = manifest.debug;
+    if (!dbg || typeof dbg !== 'object' || Array.isArray(dbg)) {
+      errors.push('debug must be a JSON object');
+    } else {
+      for (const key of Object.keys(dbg)) {
+        if (!ALLOWED_DEBUG_KEYS.has(key)) {
+          errors.push(`Unknown debug property "${key}"`);
+        }
+      }
+      if ('serialBaud' in dbg) {
+        if (!Number.isInteger(dbg.serialBaud) || dbg.serialBaud < 300 || dbg.serialBaud > 4000000) {
+          errors.push('debug.serialBaud must be an integer between 300 and 4000000');
+        }
+      }
+      if ('bootTimeoutSec' in dbg) {
+        if (!Number.isInteger(dbg.bootTimeoutSec) || dbg.bootTimeoutSec < 1 || dbg.bootTimeoutSec > 120) {
+          errors.push('debug.bootTimeoutSec must be an integer between 1 and 120');
+        }
+      }
+      if ('readyPattern' in dbg) {
+        if (!isNonEmptyString(dbg.readyPattern)) {
+          errors.push('debug.readyPattern must be a non-empty string');
+        } else {
+          try {
+            new RegExp(dbg.readyPattern);
+          } catch {
+            errors.push(`debug.readyPattern is not a valid regex: "${dbg.readyPattern}"`);
+          }
+        }
+      }
+      if ('uartRole' in dbg && !ALLOWED_UART_ROLES.has(dbg.uartRole)) {
+        errors.push(`Unsupported debug.uartRole "${dbg.uartRole}"`);
+      }
+      for (const strKey of ['enterBootloader', 'simCommand']) {
+        if (strKey in dbg && !isNonEmptyString(dbg[strKey])) {
+          errors.push(`debug.${strKey} must be a non-empty string`);
+        }
+      }
+      if ('preflightChecks' in dbg) {
+        if (!Array.isArray(dbg.preflightChecks)) {
+          errors.push('debug.preflightChecks must be an array');
+        } else {
+          dbg.preflightChecks.forEach((check, idx) => {
+            if (!check || typeof check !== 'object' || Array.isArray(check)) {
+              errors.push(`debug.preflightChecks[${idx}] must be an object`);
+              return;
+            }
+            for (const key of Object.keys(check)) {
+              if (!ALLOWED_PREFLIGHT_KEYS.has(key)) {
+                errors.push(`Unknown debug.preflightChecks[${idx}] property "${key}"`);
+              }
+            }
+            if (!ALLOWED_PREFLIGHT_TYPES.has(check.type)) {
+              errors.push(`Unsupported debug.preflightChecks[${idx}].type "${check.type}"`);
+            }
+            if (!isNonEmptyString(check.value)) {
+              errors.push(`debug.preflightChecks[${idx}].value must be a non-empty string`);
+            } else if (typeof check.type === 'string' && check.type.endsWith('_pattern')) {
+              try {
+                new RegExp(check.value);
+              } catch {
+                errors.push(`debug.preflightChecks[${idx}].value is not a valid regex: "${check.value}"`);
+              }
+            }
+            if (!isNonEmptyString(check.reason)) {
+              errors.push(`debug.preflightChecks[${idx}].reason must be a non-empty string`);
+            }
+          });
+        }
+      }
     }
   }
 

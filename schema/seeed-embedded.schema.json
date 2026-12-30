@@ -109,6 +109,68 @@
         "type": "string",
         "minLength": 1
       }
+    },
+    "debug": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Optional hardware debug loop configuration for preflight checks, compilation, flashing, and serial boot verification.",
+      "properties": {
+        "serialBaud": {
+          "type": "integer",
+          "minimum": 300,
+          "maximum": 4000000
+        },
+        "readyPattern": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Regular expression matched against serial output to confirm healthy boot (for example, \"\\\\[BOOT_OK\\\\]\")."
+        },
+        "bootTimeoutSec": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 120
+        },
+        "uartRole": {
+          "type": "string",
+          "enum": ["usb-cdc", "ch340-serial1", "uart0", "debug-mate", "swd-rtt", "other"]
+        },
+        "enterBootloader": {
+          "type": "string",
+          "minLength": 1
+        },
+        "preflightChecks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["type", "value", "reason"],
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "require_flag",
+                  "forbid_include",
+                  "require_include",
+                  "forbid_pattern",
+                  "require_pattern"
+                ]
+              },
+              "value": {
+                "type": "string",
+                "minLength": 1
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "simCommand": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
     }
   }
 }

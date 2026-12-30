@@ -647,31 +647,35 @@ async function syncRepo(repoEntry, token) {
   }
 
   const manifestScope = manifest ? manifest.scope || 'single-project' : null;
+  const manifestDebug =
+    manifest && manifest.debug && typeof manifest.debug === 'object' && !Array.isArray(manifest.debug)
+      ? manifest.debug
+      : null;
   let demos = [];
 
   if (manifest && manifestScope === 'single-project') {
     const entryDir = manifest.entryDir || '.';
-    demos = [
-      {
-        id: manifest.id || slugify(repoEntry.repo.split('/')[1]),
-        repo: repoEntry.repo,
-        branch,
-        title: manifest.title || repoEntry.repo.split('/')[1],
-        entryDir,
-        root: entryDir === '.' ? '.' : entryDir.split('/')[0],
-        products: effectiveProducts,
-        frameworks: effectiveFrameworks,
-        hasReadme: Boolean(readmePath),
-        hasManifest: true,
-        markerScore: 100,
-        keyFiles: Array.isArray(manifest.keyFiles) ? manifest.keyFiles.slice(0, MAX_KEY_FILES_PER_DEMO) : [],
-        githubUrl:
-          entryDir === '.'
-            ? `https://github.com/${repoEntry.repo}/tree/${encodeURIComponent(branch)}`
-            : `https://github.com/${repoEntry.repo}/tree/${encodeURIComponent(branch)}/${encodeRepoPath(entryDir)}`,
-        summary: manifest.summary || meta.description || `${repoEntry.repo} project`,
-      },
-    ];
+    const singleEntry = {
+      id: manifest.id || slugify(repoEntry.repo.split('/')[1]),
+      repo: repoEntry.repo,
+      branch,
+      title: manifest.title || repoEntry.repo.split('/')[1],
+      entryDir,
+      root: entryDir === '.' ? '.' : entryDir.split('/')[0],
+      products: effectiveProducts,
+      frameworks: effectiveFrameworks,
+      hasReadme: Boolean(readmePath),
+      hasManifest: true,
+      markerScore: 100,
+      keyFiles: Array.isArray(manifest.keyFiles) ? manifest.keyFiles.slice(0, MAX_KEY_FILES_PER_DEMO) : [],
+      githubUrl:
+        entryDir === '.'
+          ? `https://github.com/${repoEntry.repo}/tree/${encodeURIComponent(branch)}`
+          : `https://github.com/${repoEntry.repo}/tree/${encodeURIComponent(branch)}/${encodeRepoPath(entryDir)}`,
+      summary: manifest.summary || meta.description || `${repoEntry.repo} project`,
+    };
+    if (manifestDebug) singleEntry.debug = manifestDebug;
+    demos = [singleEntry];
   } else {
     demos = discoverDemosFromTree(effectiveEntry, branch, blobPaths);
     if (manifest && manifest.entryDir) {
@@ -691,6 +695,7 @@ async function syncRepo(repoEntry, token) {
         githubUrl: `https://github.com/${repoEntry.repo}/tree/${encodeURIComponent(branch)}/${encodeRepoPath(manifest.entryDir)}`,
         summary: manifest.summary || `${repoEntry.repo} manifest project under ${manifest.entryDir}`,
       };
+      if (manifestDebug) manifestEntry.debug = manifestDebug;
       const existingIdx = demos.findIndex((d) => d.entryDir === manifestEntry.entryDir);
       if (existingIdx >= 0) demos[existingIdx] = manifestEntry;
       else demos.unshift(manifestEntry);

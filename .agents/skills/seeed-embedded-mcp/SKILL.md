@@ -1,6 +1,6 @@
 ---
 name: seeed-embedded-mcp
-description: Generate, validate, and register a seeed-embedded.json manifest for a Seeed Studio embedded repository so seeed-embedded-mcp indexes it automatically. Use when onboarding a repository to seeed-embedded-mcp, creating or validating seeed-embedded.json, adding the seeed-embedded-mcp GitHub topic, or coordinating AGENTS.md creation via write-agents-md.
+description: Generate, validate, and register a seeed-embedded.json manifest for a Seeed Studio embedded repository so seeed-embedded-mcp indexes it automatically, including optional debug configuration for the opt-in hardware debug loop (--enable-debug). Use when onboarding a repository to seeed-embedded-mcp, creating or validating seeed-embedded.json, adding the seeed-embedded-mcp GitHub topic, or coordinating AGENTS.md creation via write-agents-md.
 ---
 
 Prepare a Seeed Studio embedded product or project repository for federated indexing by `Seeed-Projects/seeed-embedded-mcp`. Keep source code in the product repository and describe only verified facts drawn from files inside that repository.
@@ -18,8 +18,9 @@ Read the repository's existing files before writing any metadata:
 - Build and board markers (`platformio.ini`, `CMakeLists.txt`, `prj.conf`, `sdkconfig.defaults`, `*.ino`, `*.yaml`, `*.py`, `library.json`, `platform.json`)
 - Existing `AGENTS.md`, `CLAUDE.md`, and `.agents/skills/**/SKILL.md`
 - Pin headers and hardware notes (for electrical, voltage, or library constraints)
+- Serial and boot behavior (baud rate, UART role such as `usb-cdc` or `ch340-serial1`, bootloader entry sequence, and readiness log markers such as `[BOOT_OK]` or `[SEEED_DIAG]`)
 
-Record only confirmed board IDs, entry directories, FQBNs, build commands, and hardware guardrails. Flag missing details in your closing summary instead of guessing.
+Record only confirmed board IDs, entry directories, FQBNs, build commands, hardware guardrails, and debug settings. Flag missing details in your closing summary instead of guessing.
 
 ### 3. Create `seeed-embedded.json` at the repository root
 
@@ -47,6 +48,14 @@ Optional fields (include when verified):
 - `guardrails`: verified electrical, pin, library, or revision constraints
 - `keyFiles`: up to 5 concise relative paths worth exposing to AI assistants
 - `tags`: concise lowercase topic keywords
+- `debug`: optional hardware debug loop configuration for preflight checks, compilation, flashing, and serial boot verification:
+  - `serialBaud`: integer from `300` to `4000000`
+  - `readyPattern`: valid regular expression matched against serial output to confirm healthy boot (e.g., `"\\[BOOT_OK\\]"`)
+  - `bootTimeoutSec`: integer from `1` to `120`
+  - `uartRole`: one of `"usb-cdc"`, `"ch340-serial1"`, `"uart0"`, `"debug-mate"`, `"swd-rtt"`, `"other"`
+  - `enterBootloader`: verified instructions for entering download/bootloader mode
+  - `preflightChecks`: array of `{ type, value, reason }` rules where `type` is one of `require_flag`, `forbid_include`, `require_include`, `forbid_pattern`, `require_pattern`
+  - `simCommand`: optional host simulation or unit-test command
 
 Minimal example:
 
@@ -70,7 +79,26 @@ Minimal example:
     "README.md",
     "examples/weather_dashboard/weather_dashboard.ino"
   ],
-  "tags": ["epaper", "weather", "wifi"]
+  "tags": ["epaper", "weather", "wifi"],
+  "debug": {
+    "serialBaud": 115200,
+    "readyPattern": "\\[BOOT_OK\\]",
+    "bootTimeoutSec": 15,
+    "uartRole": "ch340-serial1",
+    "enterBootloader": "Hold BOOT, tap RESET, then release BOOT before flashing.",
+    "preflightChecks": [
+      {
+        "type": "require_flag",
+        "value": "PSRAM=opi",
+        "reason": "reTerminal E1001 requires 8 MB OPI PSRAM enabled for display framebuffers."
+      },
+      {
+        "type": "forbid_include",
+        "value": "GxEPD2_BW.h",
+        "reason": "Use Seeed_GxEPD2 or Seeed_GFX (driver ID 520) instead of upstream GxEPD2 headers."
+      }
+    ]
+  }
 }
 ```
 
@@ -101,3 +129,17 @@ gh repo edit <owner>/<repo> --add-topic seeed-embedded-mcp
 - **Personal or external repos**: add one entry to `repos` in `seeed-embedded-mcp/registry/sources.json` specifying `repo`, `branch`, `role`, `products`, `frameworks`, and `exampleRoots`.
 
 The daily GitHub Actions workflow (`sync-index.yml`) discovers tagged repositories and refreshes `data/index.json` automatically.
+
+## Opt-In Hardware Debug Loop
+
+By default, `seeed-embedded-mcp` runs in read-only knowledge mode (5 tools). Pass `--enable-debug` (or set `SEEED_MCP_ENABLE_DEBUG=1`) and optionally `--workspace-root <dir>` to enable 5 additional local debug-loop tools (10 tools total): `inspect_hardware`, `preflight_check`, `build_firmware`, `flash_and_monitor`, and `diagnose_failure`.
+
+### Recommended firmware serial heartbeat
+
+To make automated boot verification reliable, print concise single-line markers over the primary debug UART:
+- `[SEEED_DIAG] key=value ...` for initialization diagnostics (for example, I2C bus scans, PSRAM size checks, or display controller IDs)
+- `[BOOT_OK]` once core hardware initialization completes
+
+### Pitfall feedback loop
+
+After resolving a repeatable hardware, pin, or toolchain failure, take the `suggestedPitfallRow` returned by `diagnose_failure` and fold it into the repository's `AGENTS.md` `## Known Pitfalls` table via `write-agents-md`. Subsequent local agents and federated `get_guardrails` queries immediately benefit from the verified fix.

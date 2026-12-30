@@ -36,6 +36,34 @@ Create a `seeed-embedded.json` file that conforms to `schema/seeed-embedded.sche
 
 Use `"scope": "collection"` only for multi-example repositories.
 
+### Optional `debug` section (for hardware Debug Loop)
+
+Repositories supporting automated preflight checks, builds, flashing, and serial verification can include an optional `debug` object in `seeed-embedded.json`:
+
+```json
+"debug": {
+  "serialBaud": 115200,
+  "readyPattern": "\\[BOOT_OK\\]",
+  "bootTimeoutSec": 8,
+  "uartRole": "ch340-serial1",
+  "enterBootloader": "hold BOOT + tap RESET",
+  "preflightChecks": [
+    {
+      "type": "require_flag",
+      "value": "PSRAM=opi",
+      "reason": "reTerminal E1001 requires OPI PSRAM."
+    },
+    {
+      "type": "forbid_include",
+      "value": "<GxEPD2_BW.h>",
+      "reason": "Use Seeed_GxEPD2 or Seeed_GFX instead of upstream GxEPD2."
+    }
+  ]
+}
+```
+
+Example firmware can print `[SEEED_DIAG]` key-value lines followed by `[BOOT_OK]` on boot so `flash_and_monitor` exits early with structured hardware status.
+
 ## 3. Validate your manifest
 
 ```bash
