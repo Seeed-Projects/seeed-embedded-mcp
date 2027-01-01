@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-31T08:55:08.002Z",
+  "generatedAt": "2027-01-01T09:14:44.744Z",
   "stats": {
     "wikiDocs": 812,
     "wikiGuardrails": 19,
@@ -8587,8 +8587,8 @@
         "tft",
         "xiao"
       ],
-      "stars": 27,
-      "updatedAt": "2026-12-31T00:37:05Z",
+      "stars": 28,
+      "updatedAt": "2027-01-01T00:43:09Z",
       "url": "https://github.com/Seeed-Studio/Seeed_GFX2",
       "products": [
         "reterminal-e1001",
@@ -8678,7 +8678,7 @@
       "description": "The Seeed XIAO facilitates your initiation into IoT development, making the process more accessible and efficient.",
       "topics": [],
       "stars": 53,
-      "updatedAt": "2026-12-18T10:08:07Z",
+      "updatedAt": "2027-01-01T06:57:16Z",
       "url": "https://github.com/Seeed-Studio/xiao-esphome-projects",
       "products": [
         "xiao",
