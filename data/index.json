@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2027-01-01T09:14:44.744Z",
+  "generatedAt": "2027-01-02T08:45:40.016Z",
   "stats": {
     "wikiDocs": 812,
     "wikiGuardrails": 19,
@@ -8489,7 +8489,7 @@
       "description": "The Seeed Studio XIAO Series is a collection of thumb-sized, powerful microcontroller units (MCUs) tailor-made for space-conscious projects requiring high performance and wireless connectivity.",
       "topics": [],
       "stars": 107,
-      "updatedAt": "2026-12-31T08:32:41Z",
+      "updatedAt": "2027-01-01T11:34:33Z",
       "url": "https://github.com/Seeed-Studio/OSHW-XIAO-Series",
       "products": [
         "xiao"
@@ -8588,7 +8588,7 @@
         "xiao"
       ],
       "stars": 28,
-      "updatedAt": "2027-01-01T00:43:09Z",
+      "updatedAt": "2027-01-02T00:37:22Z",
       "url": "https://github.com/Seeed-Studio/Seeed_GFX2",
       "products": [
         "reterminal-e1001",
@@ -8677,7 +8677,7 @@
       "role": "esphome-projects",
       "description": "The Seeed XIAO facilitates your initiation into IoT development, making the process more accessible and efficient.",
       "topics": [],
-      "stars": 53,
+      "stars": 54,
       "updatedAt": "2027-01-01T06:57:16Z",
       "url": "https://github.com/Seeed-Studio/xiao-esphome-projects",
       "products": [
